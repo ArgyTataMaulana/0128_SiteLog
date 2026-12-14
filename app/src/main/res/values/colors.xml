@@ -1,10 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
+    <color name="sitelog_navy">#FF1B3A63</color>
+    <color name="sitelog_navy_dark">#FF122845</color>
+    <color name="sitelog_navy_light">#FF2B5284</color>
+    <color name="sitelog_orange">#FFE07015</color>
+    <color name="sitelog_orange_dark">#FFC25B0B</color>
+
+    <color name="sitelog_background">#FFF4F7FA</color>
+    <color name="sitelog_surface">#FFFFFFFF</color>
+    <color name="sitelog_info_bg">#FFEBF1F8</color>
+    <color name="sitelog_border">#FFD9E2EC</color>
+
+    <color name="sitelog_text_primary">#FF102A43</color>
+    <color name="sitelog_text_secondary">#FF627D98</color>
+
+    <color name="status_pending_text">#FFB45309</color>
+    <color name="status_pending_bg">#FFFEF3C7</color>
+    <color name="status_approved_text">#FF15803D</color>
+    <color name="status_approved_bg">#FFDCFCE7</color>
+    <color name="status_rejected_text">#FFB91C1C</color>
+    <color name="status_rejected_bg">#FFFEE2E2</color>
+    <color name="status_info_text">#FF1D4ED8</color>
+    <color name="status_info_bg">#FFDBEAFE</color>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>

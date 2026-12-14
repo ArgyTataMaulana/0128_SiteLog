@@ -1,5 +1,6 @@
 package com.argy.sitelog.view
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -46,51 +47,58 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.argy.sitelog.ui.theme.SiteLogBorder
-import com.argy.sitelog.ui.theme.SiteLogNavy
-import com.argy.sitelog.ui.theme.SiteLogOrange
-import com.argy.sitelog.ui.theme.SiteLogSurface
-import com.argy.sitelog.ui.theme.SiteLogTextPrimary
-import com.argy.sitelog.ui.theme.SiteLogTextSecondary
-import com.argy.sitelog.ui.theme.StatusRejectedText
+import com.argy.sitelog.R
+import com.argy.sitelog.uicontroller.route.DestinasiDokumentasiCrew
+import com.argy.sitelog.uicontroller.route.DestinasiLaporan
+import com.argy.sitelog.uicontroller.route.DestinasiProfil
+import com.argy.sitelog.uicontroller.route.DestinasiProyek
+import com.argy.sitelog.uicontroller.route.DestinasiTimCrew
+import com.argy.sitelog.uicontroller.route.DestinasiTugasCrew
+import com.argy.sitelog.uicontroller.route.DestinasiVerifikasi
 
-enum class OpsiUnggahCepat(val label: String) {
-    KAMERA("Ambil Foto (Kamera Belakang)"),
-    GALERI("Pilih dari Galeri"),
-    INSIDENTAL("Laporan Insidental")
+enum class OpsiUnggahCepat(@StringRes val labelRes: Int) {
+    KAMERA(R.string.opsi_unggah_kamera),
+    GALERI(R.string.opsi_unggah_galeri),
+    INSIDENTAL(R.string.opsi_unggah_insidental)
 }
 
 data class NavBarItemSpec(
     val route: String,
-    val label: String,
+    @StringRes val labelRes: Int,
     val icon: ImageVector
 )
 
 @Composable
 fun SiteLogTopAppBar(
-    title: String = "SiteLog",
+    title: String = stringResource(R.string.app_name),
     subtitle: String,
     showBack: Boolean = false,
     onBack: () -> Unit = {},
     onProfileClick: (() -> Unit)? = null
 ) {
+    val white = colorResource(R.color.white)
     Surface(
-        color = SiteLogNavy,
+        color = colorResource(R.color.sitelog_navy),
         shadowElevation = 2.dp
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .statusBarsPadding()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
+                .padding(
+                    horizontal = dimensionResource(R.dimen.padding_medium),
+                    vertical = dimensionResource(R.dimen.padding_medium) - 2.dp
+                ),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (showBack) {
@@ -100,17 +108,17 @@ fun SiteLogTopAppBar(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Kembali",
-                        tint = Color.White
+                        contentDescription = stringResource(R.string.back),
+                        tint = white
                     )
                 }
-                Spacer(modifier = Modifier.size(8.dp))
+                Spacer(modifier = Modifier.size(dimensionResource(R.dimen.padding_small)))
             }
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    color = Color.White,
+                    color = white,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
@@ -119,7 +127,7 @@ fun SiteLogTopAppBar(
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = subtitle,
-                    color = Color.White.copy(alpha = 0.82f),
+                    color = white.copy(alpha = 0.82f),
                     fontSize = 12.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -130,8 +138,8 @@ fun SiteLogTopAppBar(
                 IconButton(onClick = onProfileClick) {
                     Icon(
                         imageVector = Icons.Filled.AccountCircle,
-                        contentDescription = "Profil dan Keluar",
-                        tint = Color.White,
+                        contentDescription = stringResource(R.string.profil_dan_keluar),
+                        tint = white,
                         modifier = Modifier.size(28.dp)
                     )
                 }
@@ -151,28 +159,37 @@ fun SiteLogBottomBar(
 ) {
     var showUploadPopup by remember { mutableStateOf(false) }
     val haptic = LocalHapticFeedback.current
+    val surfaceColor = colorResource(R.color.sitelog_surface)
+    val orangeColor = colorResource(R.color.sitelog_orange)
+    val navyColor = colorResource(R.color.sitelog_navy)
+    val primaryText = colorResource(R.color.sitelog_text_primary)
+    val dangerColor = colorResource(R.color.status_rejected_text)
+    val white = colorResource(R.color.white)
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        color = SiteLogSurface,
+        color = surfaceColor,
         shadowElevation = 8.dp
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            HorizontalDivider(color = SiteLogBorder, thickness = 1.dp)
+            HorizontalDivider(color = colorResource(R.color.sitelog_border), thickness = 1.dp)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .navigationBarsPadding()
-                    .padding(horizontal = 6.dp, vertical = 8.dp),
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.padding_extra_small),
+                        vertical = dimensionResource(R.dimen.padding_small)
+                    ),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
                 if (role.equals("SUPERVISOR", ignoreCase = true)) {
                     val items = listOf(
-                        NavBarItemSpec("proyek", "Proyek", Icons.Filled.Folder),
-                        NavBarItemSpec("tim_crew", "Tim Crew", Icons.Filled.Groups),
-                        NavBarItemSpec("verifikasi", "Verifikasi", Icons.Filled.CheckCircle),
-                        NavBarItemSpec("laporan", "Laporan", Icons.Filled.Description)
+                        NavBarItemSpec(DestinasiProyek.route, R.string.nav_proyek, Icons.Filled.Folder),
+                        NavBarItemSpec(DestinasiTimCrew.route, R.string.nav_tim_crew, Icons.Filled.Groups),
+                        NavBarItemSpec(DestinasiVerifikasi.route, R.string.nav_verifikasi, Icons.Filled.CheckCircle),
+                        NavBarItemSpec(DestinasiLaporan.route, R.string.nav_laporan, Icons.Filled.Description)
                     )
                     items.forEach { item ->
                         NavTabItem(
@@ -184,12 +201,12 @@ fun SiteLogBottomBar(
                     }
                 } else {
                     val leftItems = listOf(
-                        NavBarItemSpec("proyek", "Proyek Saya", Icons.Filled.Folder),
-                        NavBarItemSpec("tugas_crew", "Tugas", Icons.Filled.TaskAlt)
+                        NavBarItemSpec(DestinasiProyek.route, R.string.nav_proyek_saya, Icons.Filled.Folder),
+                        NavBarItemSpec(DestinasiTugasCrew.route, R.string.nav_tugas, Icons.Filled.TaskAlt)
                     )
                     val rightItems = listOf(
-                        NavBarItemSpec("dokumentasi_crew", "Dokumentasi", Icons.Filled.PhotoLibrary),
-                        NavBarItemSpec("profil", "Profil", Icons.Filled.Person)
+                        NavBarItemSpec(DestinasiDokumentasiCrew.route, R.string.nav_dokumentasi, Icons.Filled.PhotoLibrary),
+                        NavBarItemSpec(DestinasiProfil.route, R.string.nav_profil, Icons.Filled.Person)
                     )
 
                     leftItems.forEach { item ->
@@ -201,7 +218,7 @@ fun SiteLogBottomBar(
                         )
                     }
 
-                    // Tombol tengah highlight oranye khusus Crew: tap = buka Unggah, tekan lama = pop-up 3 opsi cepat
+                    // Tombol tengah highlight oranye khusus Crew: tap = buka Unggah, tahan lama = pop-up 3 opsi
                     Box(
                         modifier = Modifier.weight(1.1f),
                         contentAlignment = Alignment.Center
@@ -209,7 +226,7 @@ fun SiteLogBottomBar(
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             modifier = Modifier
-                                .clip(RoundedCornerShape(14.dp))
+                                .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium)))
                                 .combinedClickable(
                                     onClick = { onQuickUpload(null) },
                                     onLongClick = {
@@ -221,25 +238,25 @@ fun SiteLogBottomBar(
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(44.dp)
+                                    .size(dimensionResource(R.dimen.upload_fab_size))
                                     .shadow(4.dp, CircleShape)
                                     .clip(CircleShape)
-                                    .background(SiteLogOrange),
+                                    .background(orangeColor),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     imageVector = Icons.Filled.CameraAlt,
-                                    contentDescription = "Unggah Bukti Foto",
-                                    tint = Color.White,
-                                    modifier = Modifier.size(22.dp)
+                                    contentDescription = stringResource(R.string.desc_unggah_bukti),
+                                    tint = white,
+                                    modifier = Modifier.size(dimensionResource(R.dimen.icon_size_nav))
                                 )
                             }
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "Unggah",
+                                text = stringResource(R.string.nav_unggah),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = SiteLogOrange,
+                                color = orangeColor,
                                 maxLines = 1
                             )
                         }
@@ -247,13 +264,13 @@ fun SiteLogBottomBar(
                         DropdownMenu(
                             expanded = showUploadPopup,
                             onDismissRequest = { showUploadPopup = false },
-                            modifier = Modifier.background(SiteLogSurface)
+                            modifier = Modifier.background(surfaceColor)
                         ) {
                             DropdownMenuItem(
                                 text = {
                                     Text(
-                                        text = OpsiUnggahCepat.KAMERA.label,
-                                        color = SiteLogTextPrimary,
+                                        text = stringResource(OpsiUnggahCepat.KAMERA.labelRes),
+                                        color = primaryText,
                                         fontWeight = FontWeight.Medium
                                     )
                                 },
@@ -261,7 +278,7 @@ fun SiteLogBottomBar(
                                     Icon(
                                         imageVector = Icons.Outlined.CameraAlt,
                                         contentDescription = null,
-                                        tint = SiteLogNavy
+                                        tint = navyColor
                                     )
                                 },
                                 onClick = {
@@ -272,8 +289,8 @@ fun SiteLogBottomBar(
                             DropdownMenuItem(
                                 text = {
                                     Text(
-                                        text = OpsiUnggahCepat.GALERI.label,
-                                        color = SiteLogTextPrimary,
+                                        text = stringResource(OpsiUnggahCepat.GALERI.labelRes),
+                                        color = primaryText,
                                         fontWeight = FontWeight.Medium
                                     )
                                 },
@@ -281,7 +298,7 @@ fun SiteLogBottomBar(
                                     Icon(
                                         imageVector = Icons.Filled.PhotoLibrary,
                                         contentDescription = null,
-                                        tint = SiteLogNavy
+                                        tint = navyColor
                                     )
                                 },
                                 onClick = {
@@ -292,8 +309,8 @@ fun SiteLogBottomBar(
                             DropdownMenuItem(
                                 text = {
                                     Text(
-                                        text = OpsiUnggahCepat.INSIDENTAL.label,
-                                        color = StatusRejectedText,
+                                        text = stringResource(OpsiUnggahCepat.INSIDENTAL.labelRes),
+                                        color = dangerColor,
                                         fontWeight = FontWeight.SemiBold
                                     )
                                 },
@@ -301,7 +318,7 @@ fun SiteLogBottomBar(
                                     Icon(
                                         imageVector = Icons.Filled.ReportProblem,
                                         contentDescription = null,
-                                        tint = StatusRejectedText
+                                        tint = dangerColor
                                     )
                                 },
                                 onClick = {
@@ -333,27 +350,30 @@ private fun NavTabItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val activeColor = SiteLogOrange
-    val inactiveColor = SiteLogTextSecondary
-    val tint = if (selected) activeColor else inactiveColor
+    val label = stringResource(item.labelRes)
+    val tint = if (selected) {
+        colorResource(R.color.sitelog_orange)
+    } else {
+        colorResource(R.color.sitelog_text_secondary)
+    }
 
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium)))
             .clickable(onClick = onClick)
-            .padding(vertical = 4.dp, horizontal = 2.dp),
+            .padding(vertical = dimensionResource(R.dimen.padding_extra_small), horizontal = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Icon(
             imageVector = item.icon,
-            contentDescription = item.label,
+            contentDescription = label,
             tint = tint,
-            modifier = Modifier.size(22.dp)
+            modifier = Modifier.size(dimensionResource(R.dimen.icon_size_nav))
         )
         Spacer(modifier = Modifier.height(3.dp))
         Text(
-            text = item.label,
+            text = label,
             color = tint,
             fontSize = 11.sp,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,

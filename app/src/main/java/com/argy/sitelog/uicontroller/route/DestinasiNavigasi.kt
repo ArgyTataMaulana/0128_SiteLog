@@ -1,6 +1,10 @@
 package com.argy.sitelog.uicontroller.route
 
+import androidx.annotation.StringRes
+
 interface DestinasiNavigasi {
     val route: String
-    val title: String
+
+    @get:StringRes
+    val titleRes: Int
 }

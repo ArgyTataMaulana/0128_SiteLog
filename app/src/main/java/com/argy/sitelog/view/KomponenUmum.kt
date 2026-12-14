@@ -26,22 +26,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.argy.sitelog.ui.theme.SiteLogNavy
-import com.argy.sitelog.ui.theme.SiteLogTextPrimary
-import com.argy.sitelog.ui.theme.SiteLogTextSecondary
-import com.argy.sitelog.ui.theme.StatusApprovedBg
-import com.argy.sitelog.ui.theme.StatusApprovedText
-import com.argy.sitelog.ui.theme.StatusInfoBg
-import com.argy.sitelog.ui.theme.StatusInfoText
-import com.argy.sitelog.ui.theme.StatusPendingBg
-import com.argy.sitelog.ui.theme.StatusPendingText
-import com.argy.sitelog.ui.theme.StatusRejectedBg
-import com.argy.sitelog.ui.theme.StatusRejectedText
+import com.argy.sitelog.R
 
 @Composable
 fun StatusBadge(
@@ -49,18 +41,22 @@ fun StatusBadge(
     modifier: Modifier = Modifier
 ) {
     val (bgColor, textColor) = when (status.trim().lowercase()) {
-        "pending" -> StatusPendingBg to StatusPendingText
-        "approved", "completed" -> StatusApprovedBg to StatusApprovedText
-        "rejected" -> StatusRejectedBg to StatusRejectedText
-        "ongoing", "in progress", "planning", "supervisor", "crew" -> StatusInfoBg to StatusInfoText
-        else -> StatusInfoBg to SiteLogNavy
+        "pending" -> colorResource(R.color.status_pending_bg) to colorResource(R.color.status_pending_text)
+        "approved", "completed" -> colorResource(R.color.status_approved_bg) to colorResource(R.color.status_approved_text)
+        "rejected" -> colorResource(R.color.status_rejected_bg) to colorResource(R.color.status_rejected_text)
+        "ongoing", "in progress", "planning", "supervisor", "crew" ->
+            colorResource(R.color.status_info_bg) to colorResource(R.color.status_info_text)
+        else -> colorResource(R.color.status_info_bg) to colorResource(R.color.sitelog_navy)
     }
 
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(50))
             .background(bgColor)
-            .padding(horizontal = 10.dp, vertical = 4.dp),
+            .padding(
+                horizontal = dimensionResource(R.dimen.padding_small) + 2.dp,
+                vertical = dimensionResource(R.dimen.padding_extra_small)
+            ),
         contentAlignment = Alignment.Center
     ) {
         Text(
@@ -76,7 +72,7 @@ fun StatusBadge(
 fun DialogKonfirmasiHapus(
     title: String,
     message: String,
-    confirmText: String = "Hapus",
+    confirmText: String = stringResource(R.string.hapus),
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -86,21 +82,21 @@ fun DialogKonfirmasiHapus(
             Text(
                 text = title,
                 fontWeight = FontWeight.Bold,
-                color = SiteLogTextPrimary
+                color = colorResource(R.color.sitelog_text_primary)
             )
         },
         text = {
             Text(
                 text = message,
-                color = SiteLogTextSecondary
+                color = colorResource(R.color.sitelog_text_secondary)
             )
         },
         confirmButton = {
             Button(
                 onClick = onConfirm,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = StatusRejectedText,
-                    contentColor = Color.White
+                    containerColor = colorResource(R.color.status_rejected_text),
+                    contentColor = colorResource(R.color.white)
                 )
             ) {
                 Text(confirmText)
@@ -108,7 +104,10 @@ fun DialogKonfirmasiHapus(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Batal", color = SiteLogTextSecondary)
+                Text(
+                    text = stringResource(R.string.batal),
+                    color = colorResource(R.color.sitelog_text_secondary)
+                )
             }
         }
     )
@@ -116,25 +115,25 @@ fun DialogKonfirmasiHapus(
 
 @Composable
 fun TampilanMemuat(
-    pesan: String = "Memuat data...",
+    pesan: String = stringResource(R.string.loading),
     modifier: Modifier = Modifier
 ) {
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(32.dp),
+            .padding(dimensionResource(R.dimen.padding_extra_large)),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         CircularProgressIndicator(
-            color = SiteLogNavy,
+            color = colorResource(R.color.sitelog_navy),
             modifier = Modifier.size(36.dp)
         )
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_small)))
         Text(
             text = pesan,
             style = MaterialTheme.typography.bodyMedium,
-            color = SiteLogTextSecondary
+            color = colorResource(R.color.sitelog_text_secondary)
         )
     }
 }
@@ -148,29 +147,29 @@ fun TampilanKosong(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(32.dp),
+            .padding(dimensionResource(R.dimen.padding_extra_large)),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Icon(
             imageVector = Icons.Outlined.Inbox,
             contentDescription = null,
-            tint = SiteLogTextSecondary,
+            tint = colorResource(R.color.sitelog_text_secondary),
             modifier = Modifier.size(48.dp)
         )
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_small)))
         Text(
             text = judul,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
-            color = SiteLogTextPrimary,
+            color = colorResource(R.color.sitelog_text_primary),
             textAlign = TextAlign.Center
         )
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_extra_small)))
         Text(
             text = deskripsi,
             style = MaterialTheme.typography.bodySmall,
-            color = SiteLogTextSecondary,
+            color = colorResource(R.color.sitelog_text_secondary),
             textAlign = TextAlign.Center
         )
     }
@@ -185,26 +184,29 @@ fun TampilanError(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(32.dp),
+            .padding(dimensionResource(R.dimen.padding_extra_large)),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Icon(
             imageVector = Icons.Outlined.ErrorOutline,
             contentDescription = null,
-            tint = StatusRejectedText,
+            tint = colorResource(R.color.status_rejected_text),
             modifier = Modifier.size(48.dp)
         )
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_small)))
         Text(
             text = pesan,
             style = MaterialTheme.typography.bodyMedium,
-            color = SiteLogTextPrimary,
+            color = colorResource(R.color.sitelog_text_primary),
             textAlign = TextAlign.Center
         )
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_medium)))
         OutlinedButton(onClick = onCobaLagi) {
-            Text("Coba Lagi", color = SiteLogNavy)
+            Text(
+                text = stringResource(R.string.coba_lagi),
+                color = colorResource(R.color.sitelog_navy)
+            )
         }
     }
 }

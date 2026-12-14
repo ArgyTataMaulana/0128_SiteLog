@@ -1,3 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SiteLog</string>
+    <string name="subtitle_app">Manajemen dokumentasi proyek</string>
+    <string name="subtitle_hero">Manajemen Progres &amp; Dokumentasi Lapangan</string>
+
+    <!-- Autentikasi -->
+    <string name="judul_login">Masuk ke Akun Anda</string>
+    <string name="subjudul_login">SiteLog - Manajemen dokumentasi proyek</string>
+    <string name="login">Masuk</string>
+    <string name="daftar_akun_crew">Daftar akun Crew</string>
+    <string name="judul_register">Daftar Akun Crew</string>
+    <string name="subjudul_register">Registrasi publik - role Crew</string>
+    <string name="daftar_sekarang">Daftar Sekarang</string>
+    <string name="label_nama_lengkap">NAMA LENGKAP</string>
+    <string name="hint_nama_lengkap">Rina Kusuma</string>
+    <string name="label_email">EMAIL</string>
+    <string name="hint_email_login">supervisor@sitelog.id</string>
+    <string name="hint_email_register">rina@sitelog.id</string>
+    <string name="label_kata_sandi">KATA SANDI</string>
+    <string name="label_kata_sandi_min">KATA SANDI - MINIMAL 8 KARAKTER</string>
+    <string name="hint_kata_sandi">Masukkan kata sandi</string>
+    <string name="hint_kata_sandi_min">Minimal 8 karakter</string>
+    <string name="info_validasi_register">Validasi nama, format email, email belum digunakan, dan kata sandi minimal 8 karakter.</string>
+    <string name="label_spesialisasi">SPESIALISASI LAPANGAN</string>
+    <string name="info_seeding_login">Akun Supervisor disediakan melalui seeding. Registrasi publik hanya membuat akun Crew.</string>
+    <string name="info_seeding_register">Registrasi publik otomatis terdaftar sebagai Crew (REQ-AUTH-03). Akun Supervisor disediakan via seeding.</string>
+    <string name="judul_keamanan_sesi">Keamanan sesi</string>
+    <string name="desc_keamanan_sesi">Access Token 15 menit - Refresh Token 7 hari - satu sesi aktif per akun.</string>
+    <string name="tampilkan_sandi">Tampilkan kata sandi</string>
+    <string name="logo_desc">Logo SiteLog</string>
+
+    <!-- Navigasi & Tab -->
+    <string name="nav_proyek">Proyek</string>
+    <string name="nav_proyek_saya">Proyek Saya</string>
+    <string name="nav_tugas">Tugas</string>
+    <string name="nav_tim_crew">Tim Crew</string>
+    <string name="nav_unggah">Unggah</string>
+    <string name="nav_dokumentasi">Dokumentasi</string>
+    <string name="nav_verifikasi">Verifikasi</string>
+    <string name="nav_laporan">Laporan</string>
+    <string name="nav_profil">Profil</string>
+
+    <!-- Judul Destinasi & Subjudul TopAppBar -->
+    <string name="title_daftar_proyek">Daftar Proyek</string>
+    <string name="title_proyek_ditugaskan">Proyek Ditugaskan</string>
+    <string name="title_tugas_saya">Tugas Lapangan</string>
+    <string name="title_tim_crew">Tim Lapangan &amp; PIC</string>
+    <string name="title_dokumentasi">Galeri Dokumentasi</string>
+    <string name="title_verifikasi">Verifikasi Dokumentasi</string>
+    <string name="title_laporan">Rekap Laporan Proyek</string>
+    <string name="title_profil">Profil Akun</string>
+
+    <string name="sub_proyek_sup">Supervisor - Kelola proyek konstruksi</string>
+    <string name="sub_proyek_crew">Crew - Proyek ditugaskan</string>
+    <string name="sub_tim_crew">Daftar Crew dan penugasan PIC</string>
+    <string name="sub_verifikasi">Antrean verifikasi bukti lapangan</string>
+    <string name="sub_laporan">Rekap progres dan ekspor CSV</string>
+    <string name="sub_tugas_crew">Daftar item pekerjaan lapangan</string>
+    <string name="sub_dokumentasi">Galeri dokumentasi foto</string>
+    <string name="sub_profil">Profil sesi &amp; keamanan akun</string>
+
+    <!-- Aksi Cepat Unggah (Long-Press Navbar Crew) -->
+    <string name="opsi_unggah_kamera">Ambil Foto (Kamera Belakang)</string>
+    <string name="opsi_unggah_galeri">Pilih dari Galeri</string>
+    <string name="opsi_unggah_insidental">Laporan Insidental</string>
+    <string name="desc_unggah_bukti">Unggah Bukti Foto</string>
+    <string name="msg_quick_kamera">Aksi cepat: Ambil Foto Kamera (aktif di Gate 8)</string>
+    <string name="msg_quick_galeri">Aksi cepat: Pilih Foto dari Galeri (aktif di Gate 8)</string>
+    <string name="msg_quick_insidental">Aksi cepat: Laporan Insidental ON (aktif di Gate 8)</string>
+    <string name="msg_quick_default">Buka Unggah Bukti Lapangan UI-D2 (aktif di Gate 8; tahan lama untuk 3 opsi cepat)</string>
+
+    <!-- Placeholder Gate 6-9 -->
+    <string name="desc_gate6_proyek">Modul Proyek &amp; WBS (UI-P1, UI-P2, UI-P3, UI-T1, UI-T2) akan dibangun pada Gate 6.</string>
+    <string name="desc_gate6_tugas">Daftar task PIC dan ubah status Pending/In Progress akan dibangun pada Gate 6.</string>
+    <string name="desc_gate7_crew">Daftar Crew, ubah spesialisasi, dan penugasan PIC (UI-C1) akan dibangun pada Gate 7.</string>
+    <string name="desc_gate8_doc">Galeri dokumentasi, kamera/galeri, watermark Canvas, GPS, kompresi maks 1 MB, dan cache lokal akan dibangun pada Gate 8.</string>
+    <string name="desc_gate9_verif">Antrean verifikasi mutu dan catatan evaluasi (UI-V1) akan dibangun pada Gate 9.</string>
+    <string name="desc_gate9_laporan">Rekap progres proyek dan ekspor CSV (UI-V2) akan dibangun pada Gate 9.</string>
+
+    <!-- Profil & Logout -->
+    <string name="label_spesialisasi_profil">Spesialisasi</string>
+    <string name="label_keamanan_profil">Keamanan Sesi</string>
+    <string name="nilai_keamanan_profil">JWT 15m + Refresh 7h</string>
+    <string name="tombol_logout">Keluar (Logout)</string>
+    <string name="keluar">Keluar</string>
+    <string name="judul_dialog_logout">Keluar dari SiteLog?</string>
+    <string name="pesan_dialog_logout">Token sesi di perangkat dan Refresh Token di server akan dibatalkan.</string>
+    <string name="msg_sesi_berakhir">Sesi Anda telah berakhir. Silakan masuk kembali.</string>
+    <string name="msg_sudah_logout">Anda telah keluar dari akun.</string>
+    <string name="msg_memeriksa_sesi">Memeriksa sesi SiteLog...</string>
+
+    <!-- Komponen Umum -->
+    <string name="back">Kembali</string>
+    <string name="profil_dan_keluar">Profil dan Keluar</string>
+    <string name="hapus">Hapus</string>
+    <string name="batal">Batal</string>
+    <string name="loading">Memuat data...</string>
+    <string name="coba_lagi">Coba Lagi</string>
 </resources>

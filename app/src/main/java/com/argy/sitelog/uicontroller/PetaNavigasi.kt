@@ -36,7 +36,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -45,14 +47,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.argy.sitelog.R
 import com.argy.sitelog.modeldata.UserProfile
-import com.argy.sitelog.ui.theme.SiteLogBackground
-import com.argy.sitelog.ui.theme.SiteLogBorder
-import com.argy.sitelog.ui.theme.SiteLogNavy
-import com.argy.sitelog.ui.theme.SiteLogSurface
-import com.argy.sitelog.ui.theme.SiteLogTextPrimary
-import com.argy.sitelog.ui.theme.SiteLogTextSecondary
-import com.argy.sitelog.ui.theme.StatusRejectedText
 import com.argy.sitelog.uicontroller.route.DestinasiDokumentasiCrew
 import com.argy.sitelog.uicontroller.route.DestinasiLaporan
 import com.argy.sitelog.uicontroller.route.DestinasiLogin
@@ -83,9 +79,12 @@ fun SiteLogApp(
     val isLoggingOut by sessionViewModel.isLoggingOut.collectAsState()
     var loginBanner by remember { mutableStateOf<String?>(null) }
 
+    val msgExpired = stringResource(R.string.msg_sesi_berakhir)
+    val msgLoggedOut = stringResource(R.string.msg_sudah_logout)
+
     LaunchedEffect(Unit) {
         sessionViewModel.sessionExpiredFlow.collect {
-            loginBanner = "Sesi Anda telah berakhir. Silakan masuk kembali."
+            loginBanner = msgExpired
         }
     }
 
@@ -95,7 +94,7 @@ fun SiteLogApp(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                TampilanMemuat("Memeriksa sesi SiteLog...")
+                TampilanMemuat(stringResource(R.string.msg_memeriksa_sesi))
             }
         }
 
@@ -112,9 +111,7 @@ fun SiteLogApp(
                         onNavigateToRegister = {
                             authNavController.navigate(DestinasiRegister.route)
                         },
-                        onLoginSuccess = {
-                            // SessionFlow otomatis mengalihkan ke Beranda sesuai peran
-                        }
+                        onLoginSuccess = { }
                     )
                 }
                 composable(DestinasiRegister.route) {
@@ -135,7 +132,7 @@ fun SiteLogApp(
                 isLoggingOut = isLoggingOut,
                 onLogout = {
                     sessionViewModel.logout {
-                        loginBanner = "Anda telah keluar dari akun."
+                        loginBanner = msgLoggedOut
                     }
                 }
             )
@@ -157,21 +154,30 @@ private fun BerandaUtamaShell(
     val isSupervisor = user.role.equals("SUPERVISOR", ignoreCase = true)
 
     val topSubtitle = when (currentRoute) {
-        DestinasiProyek.route -> if (isSupervisor) "Supervisor - Kelola proyek konstruksi" else "Crew - Proyek ditugaskan"
-        DestinasiTimCrew.route -> "Daftar Crew dan penugasan PIC"
-        DestinasiVerifikasi.route -> "Antrean verifikasi bukti lapangan"
-        DestinasiLaporan.route -> "Rekap progres dan ekspor CSV"
-        DestinasiTugasCrew.route -> "Daftar item pekerjaan lapangan"
-        DestinasiDokumentasiCrew.route -> "Galeri dokumentasi foto"
-        DestinasiProfil.route -> "Profil sesi & keamanan akun"
-        else -> "Manajemen dokumentasi proyek"
+        DestinasiProyek.route -> if (isSupervisor) {
+            stringResource(R.string.sub_proyek_sup)
+        } else {
+            stringResource(R.string.sub_proyek_crew)
+        }
+        DestinasiTimCrew.route -> stringResource(R.string.sub_tim_crew)
+        DestinasiVerifikasi.route -> stringResource(R.string.sub_verifikasi)
+        DestinasiLaporan.route -> stringResource(R.string.sub_laporan)
+        DestinasiTugasCrew.route -> stringResource(R.string.sub_tugas_crew)
+        DestinasiDokumentasiCrew.route -> stringResource(R.string.sub_dokumentasi)
+        DestinasiProfil.route -> stringResource(R.string.sub_profil)
+        else -> stringResource(R.string.subtitle_app)
     }
 
+    val msgKamera = stringResource(R.string.msg_quick_kamera)
+    val msgGaleri = stringResource(R.string.msg_quick_galeri)
+    val msgInsidental = stringResource(R.string.msg_quick_insidental)
+    val msgDefault = stringResource(R.string.msg_quick_default)
+
     Scaffold(
-        containerColor = SiteLogBackground,
+        containerColor = colorResource(R.color.sitelog_background),
         topBar = {
             SiteLogTopAppBar(
-                title = "SiteLog",
+                title = stringResource(R.string.app_name),
                 subtitle = topSubtitle,
                 onProfileClick = if (isSupervisor) {
                     {
@@ -197,10 +203,10 @@ private fun BerandaUtamaShell(
                 },
                 onQuickUpload = { opsi: OpsiUnggahCepat? ->
                     val pesan = when (opsi) {
-                        OpsiUnggahCepat.KAMERA -> "Aksi cepat: Ambil Foto Kamera (aktif di Gate 8)"
-                        OpsiUnggahCepat.GALERI -> "Aksi cepat: Pilih Foto dari Galeri (aktif di Gate 8)"
-                        OpsiUnggahCepat.INSIDENTAL -> "Aksi cepat: Laporan Insidental ON (aktif di Gate 8)"
-                        null -> "Buka Unggah Bukti Lapangan UI-D2 (aktif di Gate 8; tahan lama untuk 3 opsi cepat)"
+                        OpsiUnggahCepat.KAMERA -> msgKamera
+                        OpsiUnggahCepat.GALERI -> msgGaleri
+                        OpsiUnggahCepat.INSIDENTAL -> msgInsidental
+                        null -> msgDefault
                     }
                     coroutineScope.launch {
                         snackbarHostState.showSnackbar(pesan)
@@ -217,44 +223,46 @@ private fun BerandaUtamaShell(
         ) {
             composable(DestinasiProyek.route) {
                 PlaceholderModulTab(
-                    judul = if (isSupervisor) "Daftar Proyek" else "Proyek Ditugaskan",
+                    judul = stringResource(
+                        if (isSupervisor) R.string.title_daftar_proyek else R.string.title_proyek_ditugaskan
+                    ),
                     subjudul = "Halo, ${user.name} (${user.role})",
-                    deskripsi = "Modul Proyek & WBS (UI-P1, UI-P2, UI-P3, UI-T1, UI-T2) akan dibangun pada Gate 6."
+                    deskripsi = stringResource(R.string.desc_gate6_proyek)
                 )
             }
             composable(DestinasiTugasCrew.route) {
                 PlaceholderModulTab(
-                    judul = "Tugas Lapangan",
-                    subjudul = "Spesialisasi: ${user.specialization}",
-                    deskripsi = "Daftar task PIC dan ubah status Pending/In Progress akan dibangun pada Gate 6."
+                    judul = stringResource(DestinasiTugasCrew.titleRes),
+                    subjudul = "${stringResource(R.string.label_spesialisasi_profil)}: ${user.specialization}",
+                    deskripsi = stringResource(R.string.desc_gate6_tugas)
                 )
             }
             composable(DestinasiTimCrew.route) {
                 PlaceholderModulTab(
-                    judul = "Tim Lapangan & PIC",
-                    subjudul = "Manajemen personil Crew",
-                    deskripsi = "Daftar Crew, ubah spesialisasi, dan penugasan PIC (UI-C1) akan dibangun pada Gate 7."
+                    judul = stringResource(DestinasiTimCrew.titleRes),
+                    subjudul = stringResource(R.string.sub_tim_crew),
+                    deskripsi = stringResource(R.string.desc_gate7_crew)
                 )
             }
             composable(DestinasiDokumentasiCrew.route) {
                 PlaceholderModulTab(
-                    judul = "Galeri Dokumentasi",
-                    subjudul = "Bukti kerja ber-watermark",
-                    deskripsi = "Galeri dokumentasi, kamera/galeri, watermark Canvas, GPS, kompresi <= 1 MB, dan cache lokal akan dibangun pada Gate 8."
+                    judul = stringResource(DestinasiDokumentasiCrew.titleRes),
+                    subjudul = stringResource(R.string.sub_dokumentasi),
+                    deskripsi = stringResource(R.string.desc_gate8_doc)
                 )
             }
             composable(DestinasiVerifikasi.route) {
                 PlaceholderModulTab(
-                    judul = "Verifikasi Dokumentasi",
-                    subjudul = "Approve / Reject bukti lapangan",
-                    deskripsi = "Antrean verifikasi mutu dan catatan evaluasi (UI-V1) akan dibangun pada Gate 9."
+                    judul = stringResource(DestinasiVerifikasi.titleRes),
+                    subjudul = stringResource(R.string.sub_verifikasi),
+                    deskripsi = stringResource(R.string.desc_gate9_verif)
                 )
             }
             composable(DestinasiLaporan.route) {
                 PlaceholderModulTab(
-                    judul = "Rekap Laporan Proyek",
-                    subjudul = "Ekspor CSV lokal via SAF",
-                    deskripsi = "Rekap progres proyek dan ekspor CSV (UI-V2) akan dibangun pada Gate 9."
+                    judul = stringResource(DestinasiLaporan.titleRes),
+                    subjudul = stringResource(R.string.sub_laporan),
+                    deskripsi = stringResource(R.string.desc_gate9_laporan)
                 )
             }
             composable(DestinasiProfil.route) {
@@ -277,31 +285,31 @@ private fun PlaceholderModulTab(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+            .padding(dimensionResource(R.dimen.padding_large)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))
     ) {
         Text(
             text = judul,
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
-            color = SiteLogTextPrimary
+            color = colorResource(R.color.sitelog_text_primary)
         )
         Text(
             text = subjudul,
             fontSize = 13.sp,
-            color = SiteLogTextSecondary
+            color = colorResource(R.color.sitelog_text_secondary)
         )
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
-            colors = CardDefaults.cardColors(containerColor = SiteLogSurface),
-            border = BorderStroke(1.dp, SiteLogBorder)
+            shape = RoundedCornerShape(dimensionResource(R.dimen.radius_medium)),
+            colors = CardDefaults.cardColors(containerColor = colorResource(R.color.sitelog_surface)),
+            border = BorderStroke(1.dp, colorResource(R.color.sitelog_border))
         ) {
-            Column(modifier = Modifier.padding(16.dp)) {
+            Column(modifier = Modifier.padding(dimensionResource(R.dimen.padding_medium))) {
                 Text(
                     text = deskripsi,
                     fontSize = 14.sp,
-                    color = SiteLogTextPrimary,
+                    color = colorResource(R.color.sitelog_text_primary),
                     lineHeight = 20.sp
                 )
             }
@@ -317,11 +325,20 @@ private fun HalamanProfilSesi(
 ) {
     var showLogoutDialog by remember { mutableStateOf(false) }
 
+    val padLarge = dimensionResource(R.dimen.padding_large)
+    val padMedium = dimensionResource(R.dimen.padding_medium)
+    val padSmall = dimensionResource(R.dimen.padding_small)
+    val primaryText = colorResource(R.color.sitelog_text_primary)
+    val secondaryText = colorResource(R.color.sitelog_text_secondary)
+    val navy = colorResource(R.color.sitelog_navy)
+    val borderColor = colorResource(R.color.sitelog_border)
+    val white = colorResource(R.color.white)
+
     if (showLogoutDialog) {
         DialogKonfirmasiHapus(
-            title = "Keluar dari SiteLog?",
-            message = "Token sesi di perangkat dan Refresh Token di server akan dibatalkan.",
-            confirmText = "Keluar",
+            title = stringResource(R.string.judul_dialog_logout),
+            message = stringResource(R.string.pesan_dialog_logout),
+            confirmText = stringResource(R.string.keluar),
             onConfirm = {
                 showLogoutDialog = false
                 onLogout()
@@ -333,36 +350,36 @@ private fun HalamanProfilSesi(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+            .padding(padLarge),
+        verticalArrangement = Arrangement.spacedBy(padMedium)
     ) {
         Text(
-            text = "Profil Akun",
+            text = stringResource(DestinasiProfil.titleRes),
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
-            color = SiteLogTextPrimary
+            color = primaryText
         )
 
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = SiteLogSurface),
-            border = BorderStroke(1.dp, SiteLogBorder)
+            shape = RoundedCornerShape(dimensionResource(R.dimen.radius_large)),
+            colors = CardDefaults.cardColors(containerColor = colorResource(R.color.sitelog_surface)),
+            border = BorderStroke(1.dp, borderColor)
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                    .padding(padMedium),
+                verticalArrangement = Arrangement.spacedBy(padSmall)
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.spacedBy(padSmall)
                 ) {
                     Icon(
                         imageVector = Icons.Filled.AccountCircle,
                         contentDescription = null,
-                        tint = SiteLogNavy,
+                        tint = navy,
                         modifier = Modifier.size(48.dp)
                     )
                     Column(modifier = Modifier.weight(1f)) {
@@ -370,63 +387,71 @@ private fun HalamanProfilSesi(
                             text = user.name,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
-                            color = SiteLogTextPrimary
+                            color = primaryText
                         )
                         Text(
                             text = user.email,
                             fontSize = 13.sp,
-                            color = SiteLogTextSecondary
+                            color = secondaryText
                         )
                     }
                     StatusBadge(status = user.role)
                 }
 
-                HorizontalDivider(color = SiteLogBorder)
+                HorizontalDivider(color = borderColor)
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text(text = "Spesialisasi", fontSize = 13.sp, color = SiteLogTextSecondary)
+                    Text(
+                        text = stringResource(R.string.label_spesialisasi_profil),
+                        fontSize = 13.sp,
+                        color = secondaryText
+                    )
                     Text(
                         text = user.specialization,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = SiteLogTextPrimary
+                        color = primaryText
                     )
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text(text = "Keamanan Sesi", fontSize = 13.sp, color = SiteLogTextSecondary)
                     Text(
-                        text = "JWT 15m + Refresh 7h",
+                        text = stringResource(R.string.label_keamanan_profil),
+                        fontSize = 13.sp,
+                        color = secondaryText
+                    )
+                    Text(
+                        text = stringResource(R.string.nilai_keamanan_profil),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = SiteLogNavy
+                        color = navy
                     )
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(padSmall))
 
         Button(
             onClick = { showLogoutDialog = true },
             enabled = !isLoggingOut,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(50.dp),
-            shape = RoundedCornerShape(12.dp),
+                .height(dimensionResource(R.dimen.button_height)),
+            shape = RoundedCornerShape(dimensionResource(R.dimen.radius_medium)),
             colors = ButtonDefaults.buttonColors(
-                containerColor = StatusRejectedText,
-                contentColor = Color.White
+                containerColor = colorResource(R.color.status_rejected_text),
+                contentColor = white
             )
         ) {
             if (isLoggingOut) {
                 CircularProgressIndicator(
-                    color = Color.White,
+                    color = white,
                     strokeWidth = 2.dp,
                     modifier = Modifier.size(20.dp)
                 )
@@ -436,9 +461,9 @@ private fun HalamanProfilSesi(
                     contentDescription = null,
                     modifier = Modifier.size(18.dp)
                 )
-                Spacer(modifier = Modifier.size(8.dp))
+                Spacer(modifier = Modifier.size(padSmall))
                 Text(
-                    text = "Keluar (Logout)",
+                    text = stringResource(R.string.tombol_logout),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold
                 )

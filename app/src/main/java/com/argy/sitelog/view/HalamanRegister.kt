@@ -36,7 +36,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -45,15 +47,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.argy.sitelog.ui.theme.SiteLogBackground
-import com.argy.sitelog.ui.theme.SiteLogBorder
-import com.argy.sitelog.ui.theme.SiteLogInfoBg
-import com.argy.sitelog.ui.theme.SiteLogNavy
-import com.argy.sitelog.ui.theme.SiteLogSurface
-import com.argy.sitelog.ui.theme.SiteLogTextPrimary
-import com.argy.sitelog.ui.theme.SiteLogTextSecondary
-import com.argy.sitelog.ui.theme.StatusRejectedBg
-import com.argy.sitelog.ui.theme.StatusRejectedText
+import com.argy.sitelog.R
 import com.argy.sitelog.viewmodel.PenyediaViewModel
 import com.argy.sitelog.viewmodel.RegisterViewModel
 
@@ -66,12 +60,30 @@ fun HalamanRegister(
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
+    val navy = colorResource(R.color.sitelog_navy)
+    val bgColor = colorResource(R.color.sitelog_background)
+    val surfaceColor = colorResource(R.color.sitelog_surface)
+    val infoBg = colorResource(R.color.sitelog_info_bg)
+    val borderColor = colorResource(R.color.sitelog_border)
+    val primaryText = colorResource(R.color.sitelog_text_primary)
+    val secondaryText = colorResource(R.color.sitelog_text_secondary)
+    val errorBg = colorResource(R.color.status_rejected_bg)
+    val errorText = colorResource(R.color.status_rejected_text)
+    val white = colorResource(R.color.white)
+
+    val padExtraSmall = dimensionResource(R.dimen.padding_extra_small)
+    val padSmall = dimensionResource(R.dimen.padding_small)
+    val padMedium = dimensionResource(R.dimen.padding_medium)
+    val padLarge = dimensionResource(R.dimen.padding_large)
+    val radiusMedium = dimensionResource(R.dimen.radius_medium)
+    val buttonHeight = dimensionResource(R.dimen.button_height)
+
     Scaffold(
-        containerColor = SiteLogBackground,
+        containerColor = bgColor,
         topBar = {
             SiteLogTopAppBar(
-                title = "SiteLog",
-                subtitle = "Registrasi publik - role Crew",
+                title = stringResource(R.string.app_name),
+                subtitle = stringResource(R.string.subjudul_register),
                 showBack = true,
                 onBack = onNavigateBack
             )
@@ -82,96 +94,96 @@ fun HalamanRegister(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 18.dp)
+                .padding(horizontal = padLarge, vertical = padMedium)
         ) {
             Text(
-                text = "Daftar Akun Crew",
+                text = stringResource(R.string.judul_register),
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = SiteLogTextPrimary
+                color = primaryText
             )
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(padExtraSmall))
             Text(
-                text = "Registrasi publik - role Crew",
+                text = stringResource(R.string.subjudul_register),
                 fontSize = 13.sp,
-                color = SiteLogTextSecondary
+                color = secondaryText
             )
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(padMedium))
 
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(SiteLogInfoBg, RoundedCornerShape(12.dp))
-                    .padding(14.dp)
+                    .background(infoBg, RoundedCornerShape(radiusMedium))
+                    .padding(padMedium)
             ) {
                 Text(
-                    text = "Registrasi publik otomatis terdaftar sebagai Crew (REQ-AUTH-03). Akun Supervisor disediakan via seeding.",
+                    text = stringResource(R.string.info_seeding_register),
                     fontSize = 12.sp,
-                    color = SiteLogNavy,
+                    color = navy,
                     lineHeight = 18.sp
                 )
             }
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(padMedium))
 
             if (!uiState.generalError.isNullOrBlank()) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = StatusRejectedBg)
+                    shape = RoundedCornerShape(radiusMedium),
+                    colors = CardDefaults.cardColors(containerColor = errorBg)
                 ) {
                     Text(
                         text = uiState.generalError.orEmpty(),
-                        color = StatusRejectedText,
+                        color = errorText,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
-                        modifier = Modifier.padding(12.dp)
+                        modifier = Modifier.padding(padMedium)
                     )
                 }
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(padSmall))
             }
 
             Text(
-                text = "NAMA LENGKAP",
+                text = stringResource(R.string.label_nama_lengkap),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = SiteLogTextSecondary
+                color = secondaryText
             )
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(padExtraSmall))
             OutlinedTextField(
                 value = uiState.name,
                 onValueChange = viewModel::onNameChange,
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("Rina Kusuma", color = SiteLogTextSecondary) },
+                placeholder = { Text(stringResource(R.string.hint_nama_lengkap), color = secondaryText) },
                 singleLine = true,
                 enabled = !uiState.isLoading,
                 isError = uiState.nameError != null,
                 supportingText = uiState.nameError?.let { err -> { Text(err) } },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(radiusMedium),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = SiteLogSurface,
-                    unfocusedContainerColor = SiteLogSurface,
-                    focusedBorderColor = SiteLogNavy,
-                    unfocusedBorderColor = SiteLogBorder
+                    focusedContainerColor = surfaceColor,
+                    unfocusedContainerColor = surfaceColor,
+                    focusedBorderColor = navy,
+                    unfocusedBorderColor = borderColor
                 )
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(padSmall))
 
             Text(
-                text = "EMAIL",
+                text = stringResource(R.string.label_email),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = SiteLogTextSecondary
+                color = secondaryText
             )
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(padExtraSmall))
             OutlinedTextField(
                 value = uiState.email,
                 onValueChange = viewModel::onEmailChange,
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("rina@sitelog.id", color = SiteLogTextSecondary) },
+                placeholder = { Text(stringResource(R.string.hint_email_register), color = secondaryText) },
                 singleLine = true,
                 enabled = !uiState.isLoading,
                 isError = uiState.emailError != null,
@@ -180,36 +192,35 @@ fun HalamanRegister(
                     keyboardType = KeyboardType.Email,
                     imeAction = ImeAction.Next
                 ),
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(radiusMedium),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = SiteLogSurface,
-                    unfocusedContainerColor = SiteLogSurface,
-                    focusedBorderColor = SiteLogNavy,
-                    unfocusedBorderColor = SiteLogBorder
+                    focusedContainerColor = surfaceColor,
+                    unfocusedContainerColor = surfaceColor,
+                    focusedBorderColor = navy,
+                    unfocusedBorderColor = borderColor
                 )
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(padSmall))
 
             Text(
-                text = "KATA SANDI - MINIMAL 8 KARAKTER",
+                text = stringResource(R.string.label_kata_sandi_min),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = SiteLogTextSecondary
+                color = secondaryText
             )
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(padExtraSmall))
             OutlinedTextField(
                 value = uiState.password,
                 onValueChange = viewModel::onPasswordChange,
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("Minimal 8 karakter", color = SiteLogTextSecondary) },
+                placeholder = { Text(stringResource(R.string.hint_kata_sandi_min), color = secondaryText) },
                 singleLine = true,
                 enabled = !uiState.isLoading,
                 isError = uiState.passwordError != null,
                 supportingText = {
                     Text(
-                        text = uiState.passwordError
-                            ?: "Validasi nama, format email, email belum digunakan, dan kata sandi minimal 8 karakter."
+                        text = uiState.passwordError ?: stringResource(R.string.info_validasi_register)
                     )
                 },
                 visualTransformation = if (uiState.passwordVisible) {
@@ -225,8 +236,8 @@ fun HalamanRegister(
                             } else {
                                 Icons.Filled.Visibility
                             },
-                            contentDescription = "Tampilkan kata sandi",
-                            tint = SiteLogTextSecondary
+                            contentDescription = stringResource(R.string.tampilkan_sandi),
+                            tint = secondaryText
                         )
                     }
                 },
@@ -234,28 +245,28 @@ fun HalamanRegister(
                     keyboardType = KeyboardType.Password,
                     imeAction = ImeAction.Done
                 ),
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(radiusMedium),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = SiteLogSurface,
-                    unfocusedContainerColor = SiteLogSurface,
-                    focusedBorderColor = SiteLogNavy,
-                    unfocusedBorderColor = SiteLogBorder
+                    focusedContainerColor = surfaceColor,
+                    unfocusedContainerColor = surfaceColor,
+                    focusedBorderColor = navy,
+                    unfocusedBorderColor = borderColor
                 )
             )
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(padMedium))
 
             Text(
-                text = "SPESIALISASI LAPANGAN",
+                text = stringResource(R.string.label_spesialisasi),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = SiteLogTextSecondary
+                color = secondaryText
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(padSmall))
 
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(padSmall),
+                verticalArrangement = Arrangement.spacedBy(padSmall)
             ) {
                 RegisterViewModel.PILIHAN_SPESIALISASI.forEach { pilihan ->
                     val selected = uiState.specialization == pilihan
@@ -270,56 +281,56 @@ fun HalamanRegister(
                             )
                         },
                         shape = RoundedCornerShape(50),
-                        border = BorderStroke(1.dp, if (selected) SiteLogNavy else SiteLogBorder),
+                        border = BorderStroke(1.dp, if (selected) navy else borderColor),
                         colors = FilterChipDefaults.filterChipColors(
-                            containerColor = SiteLogSurface,
-                            labelColor = SiteLogTextPrimary,
-                            selectedContainerColor = SiteLogNavy,
-                            selectedLabelColor = Color.White
+                            containerColor = surfaceColor,
+                            labelColor = primaryText,
+                            selectedContainerColor = navy,
+                            selectedLabelColor = white
                         )
                     )
                 }
             }
 
             if (!uiState.specializationError.isNullOrBlank()) {
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(padExtraSmall))
                 Text(
                     text = uiState.specializationError.orEmpty(),
-                    color = StatusRejectedText,
+                    color = errorText,
                     fontSize = 12.sp
                 )
             }
 
-            Spacer(modifier = Modifier.height(22.dp))
+            Spacer(modifier = Modifier.height(padLarge))
 
             Button(
                 onClick = { viewModel.register(onRegisterSuccess) },
                 enabled = !uiState.isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp),
-                shape = RoundedCornerShape(12.dp),
+                    .height(buttonHeight),
+                shape = RoundedCornerShape(radiusMedium),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = SiteLogNavy,
-                    contentColor = Color.White
+                    containerColor = navy,
+                    contentColor = white
                 )
             ) {
                 if (uiState.isLoading) {
                     CircularProgressIndicator(
-                        color = Color.White,
+                        color = white,
                         strokeWidth = 2.dp,
                         modifier = Modifier.size(20.dp)
                     )
                 } else {
                     Text(
-                        text = "Daftar Sekarang",
+                        text = stringResource(R.string.daftar_sekarang),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(padMedium))
         }
     }
 }

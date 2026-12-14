@@ -1,6 +1,7 @@
 package com.argy.sitelog.view
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -15,7 +16,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
@@ -39,7 +39,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -48,15 +51,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.argy.sitelog.ui.theme.SiteLogBackground
-import com.argy.sitelog.ui.theme.SiteLogBorder
-import com.argy.sitelog.ui.theme.SiteLogInfoBg
-import com.argy.sitelog.ui.theme.SiteLogNavy
-import com.argy.sitelog.ui.theme.SiteLogSurface
-import com.argy.sitelog.ui.theme.SiteLogTextPrimary
-import com.argy.sitelog.ui.theme.SiteLogTextSecondary
-import com.argy.sitelog.ui.theme.StatusRejectedBg
-import com.argy.sitelog.ui.theme.StatusRejectedText
+import com.argy.sitelog.R
 import com.argy.sitelog.viewmodel.LoginViewModel
 import com.argy.sitelog.viewmodel.PenyediaViewModel
 
@@ -71,6 +66,25 @@ fun HalamanLogin(
     val uiState by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
 
+    val navy = colorResource(R.color.sitelog_navy)
+    val bgColor = colorResource(R.color.sitelog_background)
+    val surfaceColor = colorResource(R.color.sitelog_surface)
+    val infoBg = colorResource(R.color.sitelog_info_bg)
+    val borderColor = colorResource(R.color.sitelog_border)
+    val primaryText = colorResource(R.color.sitelog_text_primary)
+    val secondaryText = colorResource(R.color.sitelog_text_secondary)
+    val errorBg = colorResource(R.color.status_rejected_bg)
+    val errorText = colorResource(R.color.status_rejected_text)
+    val white = colorResource(R.color.white)
+
+    val padExtraSmall = dimensionResource(R.dimen.padding_extra_small)
+    val padSmall = dimensionResource(R.dimen.padding_small)
+    val padMedium = dimensionResource(R.dimen.padding_medium)
+    val padLarge = dimensionResource(R.dimen.padding_large)
+    val radiusMedium = dimensionResource(R.dimen.radius_medium)
+    val radiusLarge = dimensionResource(R.dimen.radius_large)
+    val buttonHeight = dimensionResource(R.dimen.button_height)
+
     LaunchedEffect(infoBanner) {
         if (!infoBanner.isNullOrBlank()) {
             snackbarHostState.showSnackbar(infoBanner)
@@ -79,11 +93,11 @@ fun HalamanLogin(
     }
 
     Scaffold(
-        containerColor = SiteLogBackground,
+        containerColor = bgColor,
         topBar = {
             SiteLogTopAppBar(
-                title = "SiteLog",
-                subtitle = "Manajemen dokumentasi proyek"
+                title = stringResource(R.string.app_name),
+                subtitle = stringResource(R.string.subtitle_app)
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) }
@@ -93,90 +107,88 @@ fun HalamanLogin(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 18.dp)
+                .padding(horizontal = padLarge, vertical = padMedium)
         ) {
             Text(
-                text = "Masuk ke Akun Anda",
+                text = stringResource(R.string.judul_login),
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = SiteLogTextPrimary
+                color = primaryText
             )
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(padExtraSmall))
             Text(
-                text = "SiteLog - Manajemen dokumentasi proyek",
+                text = stringResource(R.string.subjudul_login),
                 fontSize = 13.sp,
-                color = SiteLogTextSecondary
+                color = secondaryText
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(padMedium))
 
-            // Kartu Hero sesuai Prototype SRS (hlm. 83)
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = SiteLogSurface),
-                border = BorderStroke(1.dp, SiteLogBorder),
+                shape = RoundedCornerShape(radiusLarge),
+                colors = CardDefaults.cardColors(containerColor = surfaceColor),
+                border = BorderStroke(1.dp, borderColor),
                 elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 22.dp, horizontal = 16.dp),
+                        .padding(vertical = padLarge, horizontal = padMedium),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Icon(
-                        imageVector = Icons.Filled.Shield,
-                        contentDescription = "Logo SiteLog",
-                        tint = SiteLogNavy,
-                        modifier = Modifier.size(40.dp)
+                    Image(
+                        painter = painterResource(R.drawable.ic_sitelog_logo),
+                        contentDescription = stringResource(R.string.logo_desc),
+                        modifier = Modifier.size(dimensionResource(R.dimen.icon_size_logo))
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(padSmall))
                     Text(
-                        text = "SiteLog",
+                        text = stringResource(R.string.app_name),
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Bold,
-                        color = SiteLogTextPrimary
+                        color = primaryText
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Manajemen Progres & Dokumentasi Lapangan",
+                        text = stringResource(R.string.subtitle_hero),
                         fontSize = 12.sp,
-                        color = SiteLogTextSecondary
+                        color = secondaryText
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(padMedium))
 
             if (!uiState.generalError.isNullOrBlank()) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = StatusRejectedBg)
+                    shape = RoundedCornerShape(radiusMedium),
+                    colors = CardDefaults.cardColors(containerColor = errorBg)
                 ) {
                     Text(
                         text = uiState.generalError.orEmpty(),
-                        color = StatusRejectedText,
+                        color = errorText,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
-                        modifier = Modifier.padding(12.dp)
+                        modifier = Modifier.padding(padMedium)
                     )
                 }
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(padSmall))
             }
 
             Text(
-                text = "EMAIL",
+                text = stringResource(R.string.label_email),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = SiteLogTextSecondary
+                color = secondaryText
             )
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(padExtraSmall))
             OutlinedTextField(
                 value = uiState.email,
                 onValueChange = viewModel::onEmailChange,
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("supervisor@sitelog.id", color = SiteLogTextSecondary) },
+                placeholder = { Text(stringResource(R.string.hint_email_login), color = secondaryText) },
                 singleLine = true,
                 enabled = !uiState.isLoading,
                 isError = uiState.emailError != null,
@@ -185,29 +197,29 @@ fun HalamanLogin(
                     keyboardType = KeyboardType.Email,
                     imeAction = ImeAction.Next
                 ),
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(radiusMedium),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = SiteLogSurface,
-                    unfocusedContainerColor = SiteLogSurface,
-                    focusedBorderColor = SiteLogNavy,
-                    unfocusedBorderColor = SiteLogBorder
+                    focusedContainerColor = surfaceColor,
+                    unfocusedContainerColor = surfaceColor,
+                    focusedBorderColor = navy,
+                    unfocusedBorderColor = borderColor
                 )
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(padSmall))
 
             Text(
-                text = "KATA SANDI",
+                text = stringResource(R.string.label_kata_sandi),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = SiteLogTextSecondary
+                color = secondaryText
             )
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(padExtraSmall))
             OutlinedTextField(
                 value = uiState.password,
                 onValueChange = viewModel::onPasswordChange,
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("Masukkan kata sandi", color = SiteLogTextSecondary) },
+                placeholder = { Text(stringResource(R.string.hint_kata_sandi), color = secondaryText) },
                 singleLine = true,
                 enabled = !uiState.isLoading,
                 isError = uiState.passwordError != null,
@@ -225,8 +237,8 @@ fun HalamanLogin(
                             } else {
                                 Icons.Filled.Visibility
                             },
-                            contentDescription = "Tampilkan kata sandi",
-                            tint = SiteLogTextSecondary
+                            contentDescription = stringResource(R.string.tampilkan_sandi),
+                            tint = secondaryText
                         )
                     }
                 },
@@ -241,109 +253,108 @@ fun HalamanLogin(
                         }
                     }
                 ),
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(radiusMedium),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = SiteLogSurface,
-                    unfocusedContainerColor = SiteLogSurface,
-                    focusedBorderColor = SiteLogNavy,
-                    unfocusedBorderColor = SiteLogBorder
+                    focusedContainerColor = surfaceColor,
+                    unfocusedContainerColor = surfaceColor,
+                    focusedBorderColor = navy,
+                    unfocusedBorderColor = borderColor
                 )
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(padMedium))
 
             Button(
                 onClick = { viewModel.login(onLoginSuccess) },
                 enabled = !uiState.isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp),
-                shape = RoundedCornerShape(12.dp),
+                    .height(buttonHeight),
+                shape = RoundedCornerShape(radiusMedium),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = SiteLogNavy,
-                    contentColor = Color.White
+                    containerColor = navy,
+                    contentColor = white
                 )
             ) {
                 if (uiState.isLoading) {
                     CircularProgressIndicator(
-                        color = Color.White,
+                        color = white,
                         strokeWidth = 2.dp,
                         modifier = Modifier.size(20.dp)
                     )
                 } else {
                     Text(
-                        text = "Masuk",
+                        text = stringResource(R.string.login),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(padSmall))
 
             OutlinedButton(
                 onClick = onNavigateToRegister,
                 enabled = !uiState.isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp),
-                shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, SiteLogBorder),
+                    .height(buttonHeight),
+                shape = RoundedCornerShape(radiusMedium),
+                border = BorderStroke(1.dp, borderColor),
                 colors = ButtonDefaults.outlinedButtonColors(
-                    containerColor = SiteLogSurface,
-                    contentColor = SiteLogTextPrimary
+                    containerColor = surfaceColor,
+                    contentColor = primaryText
                 )
             ) {
                 Text(
-                    text = "Daftar akun Crew",
+                    text = stringResource(R.string.daftar_akun_crew),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(padMedium))
 
-            // Kartu catatan seeding (REQ-AUTH-03)
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(SiteLogInfoBg, RoundedCornerShape(12.dp))
-                    .padding(14.dp)
+                    .background(infoBg, RoundedCornerShape(radiusMedium))
+                    .padding(padMedium)
             ) {
                 Text(
-                    text = "Akun Supervisor disediakan melalui seeding. Registrasi publik hanya membuat akun Crew.",
+                    text = stringResource(R.string.info_seeding_login),
                     fontSize = 12.sp,
-                    color = SiteLogNavy,
+                    color = navy,
                     lineHeight = 18.sp
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(padSmall))
 
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(containerColor = SiteLogSurface),
-                border = BorderStroke(1.dp, SiteLogBorder)
+                shape = RoundedCornerShape(radiusMedium),
+                colors = CardDefaults.cardColors(containerColor = surfaceColor),
+                border = BorderStroke(1.dp, borderColor)
             ) {
-                Column(modifier = Modifier.padding(14.dp)) {
+                Column(modifier = Modifier.padding(padMedium)) {
                     Text(
-                        text = "Keamanan sesi",
+                        text = stringResource(R.string.judul_keamanan_sesi),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
-                        color = SiteLogTextPrimary
+                        color = primaryText
                     )
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(padExtraSmall))
                     Text(
-                        text = "Access Token 15 menit - Refresh Token 7 hari - satu sesi aktif per akun.",
+                        text = stringResource(R.string.desc_keamanan_sesi),
                         fontSize = 12.sp,
-                        color = SiteLogTextSecondary,
+                        color = secondaryText,
                         lineHeight = 17.sp
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(padMedium))
         }
     }
 }
