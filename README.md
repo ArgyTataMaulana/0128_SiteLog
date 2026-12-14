@@ -27,8 +27,17 @@ Aplikasi mobile Android native **SiteLog** untuk manajemen progres dan dokumenta
 
 ## Progress Mingguan (Pertemuan 9 - 16)
 
-### Pertemuan 9 - 12 (Perancangan & SRS)
-- Analisis kebutuhan sistem SiteLog, penyusunan Use Case, 32 Activity Diagram, dan rancangan prototype 13 layar antarmuka Android Jetpack Compose pada dokumen SRS.
+### Pertemuan 9
+- Penentuan tema proyek akhir SiteLog (Manajemen Progres dan Dokumentasi Lapangan Proyek Konstruksi), perumusan ruang lingkup (*in-scope* dan *out-of-scope*), peran pengguna (Supervisor dan Crew), serta pemetaan 5 fitur CRUDS sesuai Pedoman PAM 2026.
+
+### Pertemuan 10
+- Penyusunan kebutuhan fungsional 6 modul (`AUTH`, `PRJ`, `WBS`, `ASG`, `DOC`, `APR`), kebutuhan antarmuka 13 layar Android (`UI-A1` s.d. `UI-V2`), kebutuhan perangkat keras (kamera belakang, GPS dengan fallback, storage lokal, SAF CSV), dan kebutuhan non-fungsional.
+
+### Pertemuan 11
+- Pembuatan dan revisi Use Case Diagram bertingkat (`UC-01` s.d. `UC-39` beserta relasi `include`/`extend`) serta 32 Activity Diagram per use case (`AD-01` s.d. `AD-32`).
+
+### Pertemuan 12
+- Revisi dan finalisasi dokumen SRS SiteLog meliputi ERD, Diagram Relasi Antar Tabel, glosarium, prototype visual 13 layar Android Jetpack Compose (termasuk navigasi berbasis peran Supervisor dan Crew), serta penyeragaman format dokumen akhir.
 
 ### Pertemuan 13 (14 Desember 2026)
 - **Inisialisasi Proyek & Konfigurasi Android** (`93cb36a`, `10656cf`, `289876e`, `5be09bd`): Inisialisasi repository `0128_SiteLog`, pengaturan `minSdk = 26`, penambahan dependensi Jetpack Compose Material 3, Navigation Compose, Lifecycle ViewModel Compose, DataStore, Retrofit 2, OkHttp 3, Gson, Coil Compose, dan Play Services Location (tanpa Room), serta konfigurasi izin kamera/lokasi dan `FileProvider`.
