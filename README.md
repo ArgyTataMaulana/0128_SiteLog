@@ -37,7 +37,7 @@ Aplikasi mobile Android native **SiteLog** untuk manajemen progres dan dokumenta
 - Pembuatan dan revisi Use Case Diagram bertingkat (`UC-01` s.d. `UC-39` beserta relasi `include`/`extend`) serta 32 Activity Diagram per use case (`AD-01` s.d. `AD-32`).
 
 ### Pertemuan 12
-- Revisi dan finalisasi dokumen SRS SiteLog meliputi ERD, Diagram Relasi Antar Tabel, glosarium, prototype visual 13 layar Android Jetpack Compose (termasuk navigasi berbasis peran Supervisor dan Crew), serta penyeragaman format dokumen akhir.
+- Revisi dan finalisasi dokumen SRS SiteLog meliputi ERD, Diagram Relasi Antar Tabel, glosarium, serta prototype visual 13 layar Android Jetpack Compose (termasuk navigasi berbasis peran Supervisor dan Crew).
 
 ### Pertemuan 13 (14 Desember 2026)
 - **Inisialisasi Proyek & Konfigurasi Android** (`93cb36a`, `10656cf`, `289876e`, `5be09bd`): Inisialisasi repository `0128_SiteLog`, pengaturan `minSdk = 26`, penambahan dependensi Jetpack Compose Material 3, Navigation Compose, Lifecycle ViewModel Compose, DataStore, Retrofit 2, OkHttp 3, Gson, Coil Compose, dan Play Services Location (tanpa Room), serta konfigurasi izin kamera/lokasi dan `FileProvider`.
