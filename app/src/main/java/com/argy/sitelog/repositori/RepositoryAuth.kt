@@ -8,6 +8,7 @@ import com.argy.sitelog.modeldata.UserSession
 import com.argy.sitelog.modeldata.parseApiError
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.IOException
 import java.net.SocketTimeoutException
 
@@ -139,13 +140,19 @@ class NetworkRepositoryAuth(
 
     override suspend fun logout(): AuthResult<Unit> {
         return try {
-            serviceApi.logout()
-            tokenManager.clearSession()
-            AuthResult.Success(Unit, "Logout berhasil")
+            val result = withTimeoutOrNull(5_000L) {
+                serviceApi.logout()
+            }
+            if (result != null) {
+                AuthResult.Success(Unit, "Logout berhasil")
+            } else {
+                AuthResult.Success(Unit, "Sesi lokal telah dihapus")
+            }
         } catch (_: Exception) {
             // Sesi lokal tetap dibersihkan agar pengguna tidak terjebak jika server sedang offline
-            tokenManager.clearSession()
             AuthResult.Success(Unit, "Sesi lokal telah dihapus")
+        } finally {
+            tokenManager.clearSession()
         }
     }
 }

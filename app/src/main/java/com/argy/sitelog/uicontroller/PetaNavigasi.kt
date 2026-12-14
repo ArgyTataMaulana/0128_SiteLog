@@ -176,10 +176,13 @@ private fun BerandaUtamaShell(
     Scaffold(
         containerColor = colorResource(R.color.sitelog_background),
         topBar = {
+            val isOnSupervisorProfile = isSupervisor && currentRoute == DestinasiProfil.route
             SiteLogTopAppBar(
                 title = stringResource(R.string.app_name),
                 subtitle = topSubtitle,
-                onProfileClick = if (isSupervisor) {
+                showBack = isOnSupervisorProfile,
+                onBack = { mainNavController.popBackStack() },
+                onProfileClick = if (isSupervisor && !isOnSupervisorProfile) {
                     {
                         mainNavController.navigate(DestinasiProfil.route) {
                             launchSingleTop = true

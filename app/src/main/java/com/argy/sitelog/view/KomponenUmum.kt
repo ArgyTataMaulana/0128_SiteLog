@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.DialogProperties
 import com.argy.sitelog.R
 
 @Composable
@@ -78,6 +79,8 @@ fun DialogKonfirmasiHapus(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = colorResource(R.color.sitelog_surface),
+        properties = DialogProperties(decorFitsSystemWindows = false),
         title = {
             Text(
                 text = title,
