@@ -16,7 +16,7 @@ Fitur utamanya mencakup pengelolaan proyek konstruksi, item pekerjaan (WBS), pen
 |---|---|---|
 | Gate 0 | Setup repo, konfigurasi Gradle (`minSdk 26`), manifest, dan kerangka backend PHP | Selesai |
 | Gate 1 | Skema database MySQL (`schema.sql`), seeding (`seed.sql`), dan koneksi PDO | Selesai |
-| Gate 2 | Backend autentikasi (JWT, Refresh Token, single-session) dan middleware RBAC | Belum |
+| Gate 2 | Backend autentikasi (JWT, Refresh Token, single-session) dan middleware RBAC | Selesai |
 | Gate 3 | Backend CRUDS Proyek, Task/WBS, Crew/PIC, dan kalkulasi progres | Belum |
 | Gate 4 | Backend CRUDS Dokumentasi foto (multipart), Verifikasi mutu, dan Rekap laporan | Belum |
 | Gate 5 | Fondasi Android (MVVM, DataStore, auto-refresh 401) dan halaman Login/Register | Belum |
@@ -30,6 +30,7 @@ Fitur utamanya mencakup pengelolaan proyek konstruksi, item pekerjaan (WBS), pen
 - **Minggu 1 (14 Desember 2026):**
   - Setup repository `0128_SiteLog`, `.gitignore`, dependensi Android (`minSdk 26`, tanpa Room), izin kamera/lokasi, `FileProvider`, dan kerangka backend PHP (`firebase/php-jwt` + endpoint `/api/health`).
   - Pembuatan dan import 4 tabel MySQL InnoDB (`Users`, `Projects`, `ProjectTasks`, `Documentations`), data seeding awal, dan koneksi PDO MySQL.
+  - Implementasi backend autentikasi (`JwtHelper`, `AuthMiddleware` RBAC 403, dan 4 endpoint `/api/auth/register`, `/login`, `/refresh`, `/logout` dengan single-session serta validasi Crew).
 
 ## Cara Menjalankan Backend Lokal
 
@@ -62,3 +63,10 @@ Fitur utamanya mencakup pengelolaan proyek konstruksi, item pekerjaan (WBS), pen
 | CREW | Dedi Wijaya | `dedi.logistik@sitelog.id` | `Crew123!` | Umum/Logistik |
 
 Proyek contoh bawaan: **Pembangunan Gedung Laboratorium Teknik UMY** (status `Ongoing`, progres `0.00%`) dengan 3 item pekerjaan untuk kategori `Struktur Fisik`, `K3 Safety`, dan `Umum/Logistik`.
+
+## Endpoint AUTH Tersedia
+
+- `POST /api/auth/register`: registrasi akun baru (otomatis peran `CREW`, validasi input 422, password bcrypt).
+- `POST /api/auth/login`: verifikasi kredensial, menerbitkan Access Token JWT (15 menit) dan Refresh Token (7 hari), serta membatalkan sesi lama (single-session).
+- `POST /api/auth/refresh`: memperbarui Access Token dan merotasi Refresh Token menggunakan hash yang tersimpan di database.
+- `POST /api/auth/logout`: membutuhkan Bearer Access Token valid, lalu mengosongkan `Users.refresh_token`.
