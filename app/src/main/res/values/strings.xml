@@ -7,6 +7,19 @@
     <!-- Autentikasi -->
     <string name="judul_login">Masuk ke Akun Anda</string>
     <string name="subjudul_login">SiteLog - Manajemen dokumentasi proyek</string>
+    <string name="login_headline_bold">Masuk</string>
+    <string name="login_headline_rest"> ke Akun</string>
+    <string name="login_headline_line2">SiteLog</string>
+    <string name="login_subtitle">Masuk dengan email dan kata sandi Anda</string>
+    <string name="login_btn_upper">MASUK</string>
+    <string name="belum_punya_akun_prefix">Belum punya akun? </string>
+    <string name="daftar_crew_link">Daftar Crew</string>
+    <string name="sudah_punya_akun_prefix">Sudah punya akun? </string>
+    <string name="masuk_link">Masuk</string>
+    <string name="register_headline_bold">Daftar</string>
+    <string name="register_headline_rest"> Akun Crew</string>
+    <string name="daftar_btn_upper">DAFTAR SEKARANG</string>
+    <string name="desc_skyline_konstruksi">Ilustrasi proyek konstruksi</string>
     <string name="login">Masuk</string>
     <string name="daftar_akun_crew">Daftar akun Crew</string>
     <string name="judul_register">Daftar Akun Crew</string>

@@ -7,6 +7,8 @@
     <color name="sitelog_orange_dark">#FFC25B0B</color>
 
     <color name="sitelog_background">#FFF4F7FA</color>
+    <color name="sitelog_sky_pale">#FFF5F9FD</color>
+    <color name="sitelog_sky_soft">#FFDCF0FC</color>
     <color name="sitelog_surface">#FFFFFFFF</color>
     <color name="sitelog_info_bg">#FFEBF1F8</color>
     <color name="sitelog_border">#FFD9E2EC</color>
