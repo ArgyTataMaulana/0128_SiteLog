@@ -13,3 +13,11 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Backend PHP
+backend/.env
+backend/vendor/
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/composer.phar
+
