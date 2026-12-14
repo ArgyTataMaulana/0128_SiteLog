@@ -188,6 +188,7 @@ private fun LoginScreenContent(
                     withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = navy)) {
                         append(stringResource(R.string.login_headline_bold))
                     }
+                    append(" ")
                     withStyle(SpanStyle(fontWeight = FontWeight.Normal, color = primaryText)) {
                         append(stringResource(R.string.login_headline_rest))
                         append("\n")
@@ -359,7 +360,7 @@ private fun LoginScreenContent(
                 Spacer(modifier = Modifier.height(padMedium))
 
                 Row(
-                    horizontalArrangement = Arrangement.Center,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(

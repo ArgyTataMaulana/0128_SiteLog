@@ -186,6 +186,7 @@ private fun RegisterScreenContent(
                     withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = navy)) {
                         append(stringResource(R.string.register_headline_bold))
                     }
+                    append(" ")
                     withStyle(SpanStyle(fontWeight = FontWeight.Normal, color = primaryText)) {
                         append(stringResource(R.string.register_headline_rest))
                     }
@@ -421,7 +422,7 @@ private fun RegisterScreenContent(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.Center,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
