@@ -77,7 +77,11 @@
     <string name="opsi_unggah_kamera">Ambil Foto (Kamera Belakang)</string>
     <string name="opsi_unggah_galeri">Pilih dari Galeri</string>
     <string name="opsi_unggah_insidental">Laporan Insidental</string>
+    <string name="label_dial_galeri">Galeri</string>
+    <string name="label_dial_kamera">Kamera</string>
+    <string name="label_dial_insidental">Insidental</string>
     <string name="desc_unggah_bukti">Unggah Bukti Foto</string>
+    <string name="desc_tutup_menu_unggah">Tutup menu unggah</string>
     <string name="msg_quick_kamera">Aksi cepat: Ambil Foto Kamera (aktif di Gate 8)</string>
     <string name="msg_quick_galeri">Aksi cepat: Pilih Foto dari Galeri (aktif di Gate 8)</string>
     <string name="msg_quick_insidental">Aksi cepat: Laporan Insidental ON (aktif di Gate 8)</string>

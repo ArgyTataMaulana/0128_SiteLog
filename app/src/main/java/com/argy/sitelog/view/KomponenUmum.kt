@@ -79,6 +79,7 @@ fun DialogKonfirmasiHapus(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        shape = RoundedCornerShape(dimensionResource(R.dimen.radius_large)),
         containerColor = colorResource(R.color.sitelog_surface),
         properties = DialogProperties(decorFitsSystemWindows = false),
         title = {
@@ -97,6 +98,7 @@ fun DialogKonfirmasiHapus(
         confirmButton = {
             Button(
                 onClick = onConfirm,
+                shape = RoundedCornerShape(50),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = colorResource(R.color.status_rejected_text),
                     contentColor = colorResource(R.color.white)

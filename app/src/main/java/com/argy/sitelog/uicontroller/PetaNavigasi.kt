@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
@@ -25,6 +26,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -62,6 +64,7 @@ import com.argy.sitelog.view.DialogKonfirmasiHapus
 import com.argy.sitelog.view.HalamanLogin
 import com.argy.sitelog.view.HalamanRegister
 import com.argy.sitelog.view.OpsiUnggahCepat
+import com.argy.sitelog.view.RadialUploadMenuOverlay
 import com.argy.sitelog.view.SiteLogBottomBar
 import com.argy.sitelog.view.SiteLogTopAppBar
 import com.argy.sitelog.view.StatusBadge
@@ -172,109 +175,128 @@ private fun BerandaUtamaShell(
     val msgGaleri = stringResource(R.string.msg_quick_galeri)
     val msgInsidental = stringResource(R.string.msg_quick_insidental)
     val msgDefault = stringResource(R.string.msg_quick_default)
+    var isUploadDialExpanded by remember { mutableStateOf(false) }
 
-    Scaffold(
-        containerColor = colorResource(R.color.sitelog_background),
-        topBar = {
-            val isOnSupervisorProfile = isSupervisor && currentRoute == DestinasiProfil.route
-            SiteLogTopAppBar(
-                title = stringResource(R.string.app_name),
-                subtitle = topSubtitle,
-                showBack = isOnSupervisorProfile,
-                onBack = { mainNavController.popBackStack() },
-                onProfileClick = if (isSupervisor && !isOnSupervisorProfile) {
-                    {
-                        mainNavController.navigate(DestinasiProfil.route) {
-                            launchSingleTop = true
+    val handleQuickUpload: (OpsiUnggahCepat?) -> Unit = { opsi ->
+        val pesan = when (opsi) {
+            OpsiUnggahCepat.KAMERA -> msgKamera
+            OpsiUnggahCepat.GALERI -> msgGaleri
+            OpsiUnggahCepat.INSIDENTAL -> msgInsidental
+            null -> msgDefault
+        }
+        coroutineScope.launch {
+            snackbarHostState.showSnackbar(pesan)
+        }
+    }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        Scaffold(
+            containerColor = colorResource(R.color.sitelog_background),
+            topBar = {
+                val isOnSupervisorProfile = isSupervisor && currentRoute == DestinasiProfil.route
+                SiteLogTopAppBar(
+                    title = stringResource(R.string.app_name),
+                    subtitle = topSubtitle,
+                    showBack = isOnSupervisorProfile,
+                    onBack = { mainNavController.popBackStack() },
+                    onProfileClick = if (isSupervisor && !isOnSupervisorProfile) {
+                        {
+                            mainNavController.navigate(DestinasiProfil.route) {
+                                launchSingleTop = true
+                            }
                         }
+                    } else {
+                        null
                     }
-                } else {
-                    null
+                )
+            },
+            bottomBar = {
+                SiteLogBottomBar(
+                    role = user.role,
+                    currentRoute = currentRoute,
+                    onNavigate = { targetRoute ->
+                        isUploadDialExpanded = false
+                        mainNavController.navigate(targetRoute) {
+                            popUpTo(DestinasiProyek.route) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    onQuickUpload = handleQuickUpload,
+                    isUploadDialExpanded = isUploadDialExpanded,
+                    onUploadDialExpandedChange = { isUploadDialExpanded = it }
+                )
+            },
+            snackbarHost = { SnackbarHost(snackbarHostState) }
+        ) { innerPadding ->
+            NavHost(
+                navController = mainNavController,
+                startDestination = DestinasiProyek.route,
+                modifier = Modifier.padding(innerPadding)
+            ) {
+                composable(DestinasiProyek.route) {
+                    PlaceholderModulTab(
+                        judul = stringResource(
+                            if (isSupervisor) R.string.title_daftar_proyek else R.string.title_proyek_ditugaskan
+                        ),
+                        subjudul = "Halo, ${user.name} (${user.role})",
+                        deskripsi = stringResource(R.string.desc_gate6_proyek)
+                    )
+                }
+                composable(DestinasiTugasCrew.route) {
+                    PlaceholderModulTab(
+                        judul = stringResource(DestinasiTugasCrew.titleRes),
+                        subjudul = "${stringResource(R.string.label_spesialisasi_profil)}: ${user.specialization}",
+                        deskripsi = stringResource(R.string.desc_gate6_tugas)
+                    )
+                }
+                composable(DestinasiTimCrew.route) {
+                    PlaceholderModulTab(
+                        judul = stringResource(DestinasiTimCrew.titleRes),
+                        subjudul = stringResource(R.string.sub_tim_crew),
+                        deskripsi = stringResource(R.string.desc_gate7_crew)
+                    )
+                }
+                composable(DestinasiDokumentasiCrew.route) {
+                    PlaceholderModulTab(
+                        judul = stringResource(DestinasiDokumentasiCrew.titleRes),
+                        subjudul = stringResource(R.string.sub_dokumentasi),
+                        deskripsi = stringResource(R.string.desc_gate8_doc)
+                    )
+                }
+                composable(DestinasiVerifikasi.route) {
+                    PlaceholderModulTab(
+                        judul = stringResource(DestinasiVerifikasi.titleRes),
+                        subjudul = stringResource(R.string.sub_verifikasi),
+                        deskripsi = stringResource(R.string.desc_gate9_verif)
+                    )
+                }
+                composable(DestinasiLaporan.route) {
+                    PlaceholderModulTab(
+                        judul = stringResource(DestinasiLaporan.titleRes),
+                        subjudul = stringResource(R.string.sub_laporan),
+                        deskripsi = stringResource(R.string.desc_gate9_laporan)
+                    )
+                }
+                composable(DestinasiProfil.route) {
+                    HalamanProfilSesi(
+                        user = user,
+                        isLoggingOut = isLoggingOut,
+                        onLogout = onLogout
+                    )
+                }
+            }
+        }
+
+        if (!isSupervisor) {
+            RadialUploadMenuOverlay(
+                expanded = isUploadDialExpanded,
+                onDismiss = { isUploadDialExpanded = false },
+                onSelectOption = { opsi ->
+                    isUploadDialExpanded = false
+                    handleQuickUpload(opsi)
                 }
             )
-        },
-        bottomBar = {
-            SiteLogBottomBar(
-                role = user.role,
-                currentRoute = currentRoute,
-                onNavigate = { targetRoute ->
-                    mainNavController.navigate(targetRoute) {
-                        popUpTo(DestinasiProyek.route) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
-                },
-                onQuickUpload = { opsi: OpsiUnggahCepat? ->
-                    val pesan = when (opsi) {
-                        OpsiUnggahCepat.KAMERA -> msgKamera
-                        OpsiUnggahCepat.GALERI -> msgGaleri
-                        OpsiUnggahCepat.INSIDENTAL -> msgInsidental
-                        null -> msgDefault
-                    }
-                    coroutineScope.launch {
-                        snackbarHostState.showSnackbar(pesan)
-                    }
-                }
-            )
-        },
-        snackbarHost = { SnackbarHost(snackbarHostState) }
-    ) { innerPadding ->
-        NavHost(
-            navController = mainNavController,
-            startDestination = DestinasiProyek.route,
-            modifier = Modifier.padding(innerPadding)
-        ) {
-            composable(DestinasiProyek.route) {
-                PlaceholderModulTab(
-                    judul = stringResource(
-                        if (isSupervisor) R.string.title_daftar_proyek else R.string.title_proyek_ditugaskan
-                    ),
-                    subjudul = "Halo, ${user.name} (${user.role})",
-                    deskripsi = stringResource(R.string.desc_gate6_proyek)
-                )
-            }
-            composable(DestinasiTugasCrew.route) {
-                PlaceholderModulTab(
-                    judul = stringResource(DestinasiTugasCrew.titleRes),
-                    subjudul = "${stringResource(R.string.label_spesialisasi_profil)}: ${user.specialization}",
-                    deskripsi = stringResource(R.string.desc_gate6_tugas)
-                )
-            }
-            composable(DestinasiTimCrew.route) {
-                PlaceholderModulTab(
-                    judul = stringResource(DestinasiTimCrew.titleRes),
-                    subjudul = stringResource(R.string.sub_tim_crew),
-                    deskripsi = stringResource(R.string.desc_gate7_crew)
-                )
-            }
-            composable(DestinasiDokumentasiCrew.route) {
-                PlaceholderModulTab(
-                    judul = stringResource(DestinasiDokumentasiCrew.titleRes),
-                    subjudul = stringResource(R.string.sub_dokumentasi),
-                    deskripsi = stringResource(R.string.desc_gate8_doc)
-                )
-            }
-            composable(DestinasiVerifikasi.route) {
-                PlaceholderModulTab(
-                    judul = stringResource(DestinasiVerifikasi.titleRes),
-                    subjudul = stringResource(R.string.sub_verifikasi),
-                    deskripsi = stringResource(R.string.desc_gate9_verif)
-                )
-            }
-            composable(DestinasiLaporan.route) {
-                PlaceholderModulTab(
-                    judul = stringResource(DestinasiLaporan.titleRes),
-                    subjudul = stringResource(R.string.sub_laporan),
-                    deskripsi = stringResource(R.string.desc_gate9_laporan)
-                )
-            }
-            composable(DestinasiProfil.route) {
-                HalamanProfilSesi(
-                    user = user,
-                    isLoggingOut = isLoggingOut,
-                    onLogout = onLogout
-                )
-            }
         }
     }
 }
@@ -304,16 +326,17 @@ private fun PlaceholderModulTab(
         )
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(dimensionResource(R.dimen.radius_medium)),
+            shape = RoundedCornerShape(dimensionResource(R.dimen.radius_large)),
             colors = CardDefaults.cardColors(containerColor = colorResource(R.color.sitelog_surface)),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
             border = BorderStroke(1.dp, colorResource(R.color.sitelog_border))
         ) {
-            Column(modifier = Modifier.padding(dimensionResource(R.dimen.padding_medium))) {
+            Column(modifier = Modifier.padding(dimensionResource(R.dimen.padding_large))) {
                 Text(
                     text = deskripsi,
                     fontSize = 14.sp,
                     color = colorResource(R.color.sitelog_text_primary),
-                    lineHeight = 20.sp
+                    lineHeight = 21.sp
                 )
             }
         }
@@ -367,24 +390,33 @@ private fun HalamanProfilSesi(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(dimensionResource(R.dimen.radius_large)),
             colors = CardDefaults.cardColors(containerColor = colorResource(R.color.sitelog_surface)),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
             border = BorderStroke(1.dp, borderColor)
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(padMedium),
-                verticalArrangement = Arrangement.spacedBy(padSmall)
+                    .padding(padLarge),
+                verticalArrangement = Arrangement.spacedBy(padMedium)
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(padSmall)
+                    horizontalArrangement = Arrangement.spacedBy(padSmall + 4.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Filled.AccountCircle,
-                        contentDescription = null,
-                        tint = navy,
-                        modifier = Modifier.size(48.dp)
-                    )
+                    Surface(
+                        shape = CircleShape,
+                        color = colorResource(R.color.sitelog_surface_soft),
+                        modifier = Modifier.size(54.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Filled.AccountCircle,
+                                contentDescription = null,
+                                tint = navy,
+                                modifier = Modifier.size(34.dp)
+                            )
+                        }
+                    }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = user.name,
@@ -446,7 +478,7 @@ private fun HalamanProfilSesi(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(dimensionResource(R.dimen.button_height)),
-            shape = RoundedCornerShape(dimensionResource(R.dimen.radius_medium)),
+            shape = RoundedCornerShape(dimensionResource(R.dimen.radius_pill)),
             colors = ButtonDefaults.buttonColors(
                 containerColor = colorResource(R.color.status_rejected_text),
                 contentColor = white

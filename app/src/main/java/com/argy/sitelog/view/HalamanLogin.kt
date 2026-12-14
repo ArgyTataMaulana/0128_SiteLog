@@ -334,7 +334,7 @@ private fun LoginScreenContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(buttonHeight),
-                    shape = RoundedCornerShape(radiusMedium),
+                    shape = RoundedCornerShape(dimensionResource(R.dimen.radius_pill)),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = navy,
                         contentColor = white
@@ -349,10 +349,9 @@ private fun LoginScreenContent(
                         )
                     } else {
                         Text(
-                            text = stringResource(R.string.login_btn_upper),
+                            text = stringResource(R.string.login),
                             fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.sp
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
                 }

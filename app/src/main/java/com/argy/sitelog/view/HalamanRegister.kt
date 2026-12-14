@@ -164,9 +164,8 @@ private fun RegisterScreenContent(
 
                 Surface(
                     shape = CircleShape,
-                    color = surfaceColor,
-                    border = BorderStroke(1.dp, borderColor),
-                    shadowElevation = 1.dp
+                    color = colorResource(R.color.sitelog_surface_soft),
+                    shadowElevation = 0.dp
                 ) {
                     IconButton(
                         onClick = onNavigateBack,
@@ -175,7 +174,8 @@ private fun RegisterScreenContent(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.back),
-                            tint = navy
+                            tint = navy,
+                            modifier = Modifier.size(20.dp)
                         )
                     }
                 }
@@ -395,7 +395,7 @@ private fun RegisterScreenContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(buttonHeight),
-                    shape = RoundedCornerShape(radiusMedium),
+                    shape = RoundedCornerShape(dimensionResource(R.dimen.radius_pill)),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = navy,
                         contentColor = white
@@ -410,10 +410,9 @@ private fun RegisterScreenContent(
                         )
                     } else {
                         Text(
-                            text = stringResource(R.string.daftar_btn_upper),
+                            text = stringResource(R.string.daftar_sekarang),
                             fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.sp
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
                 }

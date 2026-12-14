@@ -1,29 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="sitelog_navy">#FF1B3A63</color>
-    <color name="sitelog_navy_dark">#FF122845</color>
-    <color name="sitelog_navy_light">#FF2B5284</color>
-    <color name="sitelog_orange">#FFE07015</color>
-    <color name="sitelog_orange_dark">#FFC25B0B</color>
+    <color name="sitelog_navy">#FF24436B</color>
+    <color name="sitelog_navy_dark">#FF183152</color>
+    <color name="sitelog_navy_light">#FF3A608F</color>
+    <color name="sitelog_orange">#FFEC7A24</color>
+    <color name="sitelog_orange_dark">#FFD16314</color>
+    <color name="sitelog_orange_soft">#FFFFEFE2</color>
 
-    <color name="sitelog_background">#FFF4F7FA</color>
-    <color name="sitelog_sky_pale">#FFF5F9FD</color>
-    <color name="sitelog_sky_soft">#FFDCF0FC</color>
+    <color name="sitelog_background">#FFF6F8FC</color>
+    <color name="sitelog_sky_pale">#FFF6FAFF</color>
+    <color name="sitelog_sky_soft">#FFDFEEFC</color>
     <color name="sitelog_surface">#FFFFFFFF</color>
-    <color name="sitelog_info_bg">#FFEBF1F8</color>
-    <color name="sitelog_border">#FFD9E2EC</color>
+    <color name="sitelog_surface_soft">#FFEEF3F9</color>
+    <color name="sitelog_info_bg">#FFEBF2FC</color>
+    <color name="sitelog_border">#FFE4EBF3</color>
 
-    <color name="sitelog_text_primary">#FF102A43</color>
-    <color name="sitelog_text_secondary">#FF627D98</color>
+    <color name="sitelog_text_primary">#FF1B2B41</color>
+    <color name="sitelog_text_secondary">#FF6B7F99</color>
 
     <color name="status_pending_text">#FFB45309</color>
     <color name="status_pending_bg">#FFFEF3C7</color>
     <color name="status_approved_text">#FF15803D</color>
     <color name="status_approved_bg">#FFDCFCE7</color>
-    <color name="status_rejected_text">#FFB91C1C</color>
+    <color name="status_rejected_text">#FFD94848</color>
     <color name="status_rejected_bg">#FFFEE2E2</color>
     <color name="status_info_text">#FF1D4ED8</color>
     <color name="status_info_bg">#FFDBEAFE</color>
+
+    <color name="dial_galeri_bg">#FF2BB6D6</color>
+    <color name="dial_kamera_bg">#FF2563EB</color>
+    <color name="dial_insidental_bg">#FFEF5350</color>
+    <color name="dial_close_bg">#FF2A3646</color>
+    <color name="dial_scrim">#990F172A</color>
 
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
