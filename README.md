@@ -19,7 +19,7 @@ Aplikasi mobile Android native **SiteLog** untuk manajemen progres dan dokumenta
 | Tahap | Modul / Pekerjaan | Status |
 |---|---|---|
 | Setup Awal | Inisialisasi repo Android, Gradle (`minSdk 26`), dependensi SRS, izin manifest, `FileProvider`, dan pemisahan repo API | Selesai |
-| Gate 5 | Fondasi MVVM, DataStore, Auto-Refresh 401, dan halaman Login/Register (`UI-A1`, `UI-A2`) | Belum |
+| Gate 5 | Fondasi MVVM, DataStore, Auto-Refresh 401, dan halaman Login/Register (`UI-A1`, `UI-A2`) | Selesai |
 | Gate 6 | Fitur Proyek (`UI-P1`, `UI-P2`, `UI-P3`) dan Item Pekerjaan/WBS (`UI-T1`, `UI-T2`) | Belum |
 | Gate 7 | Fitur Daftar Crew, Spesialisasi, dan Penugasan PIC (`UI-C1`) | Belum |
 | Gate 8 | Dokumentasi Foto Kamera/Galeri, Watermark Canvas, GPS, Kompresi, dan Storage Lokal (`UI-D1`, `UI-D2`, `UI-D3`) | Belum |
@@ -42,9 +42,10 @@ Aplikasi mobile Android native **SiteLog** untuk manajemen progres dan dokumenta
 ### Pertemuan 13 (14 Desember 2026)
 - **Inisialisasi Proyek & Konfigurasi Android** (`93cb36a`, `10656cf`, `289876e`, `5be09bd`): Inisialisasi repository `0128_SiteLog`, pengaturan `minSdk = 26`, penambahan dependensi Jetpack Compose Material 3, Navigation Compose, Lifecycle ViewModel Compose, DataStore, Retrofit 2, OkHttp 3, Gson, Coil Compose, dan Play Services Location (tanpa Room), serta konfigurasi izin kamera/lokasi dan `FileProvider`.
 - **Pemisahan Repository API** (`f6ed022`, `6b15c23`): Pemisahan kode backend PHP & skema MySQL ke repository khusus [0128_API_SiteLog](https://github.com/ArgyTataMaulana/0128_API_SiteLog) sesuai ketentuan pengumpulan PAM 2026.
+- **Fondasi Android MVVM & Modul AUTH** (`699d4ec`, `832f722`, `b3d98f8`, `618c542`, `cb28253`, `fb1d954`): Penerapan palet tema Navy/Oranye SiteLog, `DateFormatter` WIB (`dd/MM/yyyy`), komponen UI reusable & `SiteLogBottomBar` berbasis peran (Supervisor 4 tab, Crew 5 slot dengan tombol tengah Unggah highlight oranye + pop-up long-press 3 opsi cepat), `TokenManager` berbasis Jetpack DataStore, `AuthInterceptor` & `TokenAuthenticator` single-flight 401 (timeout 30 detik), `RepositoryAuth`, `ContainerApp`/`AplikasiSiteLog`, ViewModel AUTH, serta `HalamanLogin` (`UI-A2`), `HalamanRegister` (`UI-A1`), dan `PetaNavigasi`.
 
 ### Pertemuan 14 - 16 (Target Berikutnya)
-- Implementasi Gate 5 s.d. Gate 9 pada aplikasi Android Jetpack Compose (fondasi MVVM, DataStore, single-flight refresh 401, Login/Register, CRUDS Proyek dan WBS, Crew & PIC, dokumentasi foto dengan watermark/GPS/kompresi/storage lokal, verifikasi mutu, serta ekspor CSV lokal via SAF).
+- Implementasi Gate 6 s.d. Gate 9 pada aplikasi Android Jetpack Compose (CRUDS Proyek dan WBS, daftar Crew & PIC, dokumentasi foto dengan kamera/galeri + watermark Canvas + GPS + kompresi <= 1 MB + cache lokal, verifikasi mutu Approve/Reject, serta ekspor CSV lokal via SAF).
 
 ## Cara Menjalankan Aplikasi
 
