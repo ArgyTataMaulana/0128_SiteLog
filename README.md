@@ -31,7 +31,7 @@ Dokumen acuan tunggal (*single source of truth*): `SiteLog_SRS_0128` (v1.2) — 
 
 | Gate | Fokus & Modul | Target Commit | Status |
 |---|---|---|---|
-| **Gate 0** | Setup Repo, Gradle (`minSdk 26`), Manifest & Kerangka Backend PHP | 4 | In Progress |
+| **Gate 0** | Setup Repo, Gradle (`minSdk 26`), Manifest & Kerangka Backend PHP | 4 | Done (4/51 commit) |
 | **Gate 1** | Database MySQL (`schema.sql`, `seed.sql`, PDO `database.php`) | 4 | Planned |
 | **Gate 2** | Backend AUTH (JWT 15m, Refresh 7d, Single-Session) & RBAC Middleware | 5 | Planned |
 | **Gate 3** | Backend CRUDS 1–3 (`Projects`, `ProjectTasks`, `Crew/PIC`) & `ProgressService` | 6 | Planned |
