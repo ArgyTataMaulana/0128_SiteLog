@@ -25,11 +25,17 @@ Aplikasi mobile Android native **SiteLog** untuk manajemen progres dan dokumenta
 | Gate 8 | Dokumentasi Foto Kamera/Galeri, Watermark Canvas, GPS, Kompresi, dan Storage Lokal (`UI-D1`, `UI-D2`, `UI-D3`) | Belum |
 | Gate 9 | Verifikasi Mutu (`UI-V1`), Rekap Laporan & Ekspor CSV Lokal (`UI-V2`), serta pengecekan akhir | Belum |
 
-## Progress Mingguan (Weekly Progress)
+## Progress Mingguan (Pertemuan 9 - 16)
 
-### Minggu 1 (14 Desember 2026)
+### Pertemuan 9 - 13 (Perancangan & SRS)
+- Analisis kebutuhan sistem SiteLog, penyusunan Use Case, 32 Activity Diagram, dan rancangan prototype 13 layar antarmuka Android Jetpack Compose pada dokumen SRS.
+
+### Pertemuan 14 (14 Desember 2026)
 - **Inisialisasi Proyek & Konfigurasi Android** (`93cb36a`, `10656cf`, `289876e`, `5be09bd`): Inisialisasi repository `0128_SiteLog`, pengaturan `minSdk = 26`, penambahan dependensi Jetpack Compose Material 3, Navigation Compose, Lifecycle ViewModel Compose, DataStore, Retrofit 2, OkHttp 3, Gson, Coil Compose, dan Play Services Location (tanpa Room), serta konfigurasi izin kamera/lokasi dan `FileProvider`.
-- **Pemisahan Repository API** (`f6ed022`): Pemisahan kode backend PHP & skema MySQL ke repository khusus [0128_API_SiteLog](https://github.com/ArgyTataMaulana/0128_API_SiteLog) sesuai ketentuan pengumpulan PAM 2026.
+- **Pemisahan Repository API** (`f6ed022`, `6b15c23`): Pemisahan kode backend PHP & skema MySQL ke repository khusus [0128_API_SiteLog](https://github.com/ArgyTataMaulana/0128_API_SiteLog) sesuai ketentuan pengumpulan PAM 2026.
+
+### Pertemuan 15 - 16 (Target Berikutnya)
+- Implementasi Gate 5 s.d. Gate 9 pada aplikasi Android Jetpack Compose (fondasi MVVM, DataStore, single-flight refresh 401, Login/Register, CRUDS Proyek dan WBS, Crew & PIC, dokumentasi foto dengan watermark/GPS/kompresi/storage lokal, verifikasi mutu, serta ekspor CSV lokal via SAF).
 
 ## Cara Menjalankan Aplikasi
 
