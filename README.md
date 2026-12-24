@@ -20,7 +20,7 @@ Aplikasi mobile Android native **SiteLog** untuk manajemen progres dan dokumenta
 |---|---|---|
 | Setup Awal | Inisialisasi repo Android, Gradle (`minSdk 26`), dependensi SRS, izin manifest, `FileProvider`, dan pemisahan repo API | Selesai |
 | Gate 5 | Fondasi MVVM, DataStore, Auto-Refresh 401, dan halaman Login/Register (`UI-A1`, `UI-A2`) | Selesai |
-| Gate 6 | Fitur Proyek (`UI-P1`, `UI-P2`, `UI-P3`) dan Item Pekerjaan/WBS (`UI-T1`, `UI-T2`) | Belum |
+| Gate 6 | Fitur Proyek (`UI-P1`, `UI-P2`, `UI-P3`) dan Item Pekerjaan/WBS (`UI-T1`, `UI-T2`) | Selesai |
 | Gate 7 | Fitur Daftar Crew, Spesialisasi, dan Penugasan PIC (`UI-C1`) | Belum |
 | Gate 8 | Dokumentasi Foto Kamera/Galeri, Watermark Canvas, GPS, Kompresi, dan Storage Lokal (`UI-D1`, `UI-D2`, `UI-D3`) | Belum |
 | Gate 9 | Verifikasi Mutu (`UI-V1`), Rekap Laporan & Ekspor CSV Lokal (`UI-V2`), serta pengecekan akhir | Belum |
@@ -44,8 +44,11 @@ Aplikasi mobile Android native **SiteLog** untuk manajemen progres dan dokumenta
 - **Pemisahan Repository API** (`f6ed022`, `6b15c23`): Pemisahan kode backend PHP & skema MySQL ke repository khusus [0128_API_SiteLog](https://github.com/ArgyTataMaulana/0128_API_SiteLog) sesuai ketentuan pengumpulan PAM 2026.
 - **Fondasi Android MVVM & Modul AUTH** (`699d4ec`, `832f722`, `b3d98f8`, `618c542`, `cb28253`, `fb1d954`, `68c6d82`, `b4dd89c`, `5c33132`, `63abddb`, `0b0997b`, `6f9aeab`): Penerapan tema soft modern Navy/Oranye SiteLog dan resource Android (`res/values/strings.xml`, `colors.xml`, `dimens.xml`, `res/drawable/ic_sitelog_logo.xml`, `bg_construction_skyline.xml`), `DateFormatter` WIB (`dd/MM/yyyy`), TopAppBar ringan, floating pill `SiteLogBottomBar` berbasis peran (Supervisor 4 tab, Crew 5 slot dengan tombol tengah Unggah oranye melayang + menu radial speed-dial saat tekan lama untuk 3 opsi cepat: Galeri, Kamera, Insidental), `TokenManager` berbasis Jetpack DataStore, `AuthInterceptor` & `TokenAuthenticator` single-flight 401 (timeout 30 detik), `RepositoryAuth` dengan batas waktu logout 5 detik, `ContainerApp`/`AplikasiSiteLog`, ViewModel AUTH, serta `HalamanLogin` (`UI-A2`), `HalamanRegister` (`UI-A1`), halaman Profil & Logout, dan `PetaNavigasi`.
 
-### Pertemuan 14 - 16 (Target Berikutnya)
-- Implementasi Gate 6 s.d. Gate 9 pada aplikasi Android Jetpack Compose (CRUDS Proyek dan WBS, daftar Crew & PIC, dokumentasi foto dengan kamera/galeri + watermark Canvas + GPS + kompresi <= 1 MB + cache lokal, verifikasi mutu Approve/Reject, serta ekspor CSV lokal via SAF).
+### Pertemuan 14 (24 Desember 2026)
+- **Modul Proyek & Item Pekerjaan / WBS (Gate 6)** (`7dd07a7`, `2632d78`, `e329836`, `3e730ea`, `6eda02f`, `fb26e01`, `08eff1e`, `9838983`): Implementasi CRUDS 1 (Proyek: `UI-P1` daftar & pencarian, `UI-P2` form tambah/ubah dengan `DatePickerDialog` dan validasi tanggal target selesai, `UI-P3` detail proyek & hapus cascade) serta CRUDS 2 (WBS/Task: daftar task dengan pencarian & filter kategori, `UI-T1` form tambah/ubah dengan aturan `BR-3`, `UI-T2` detail task & pembaruan status `Pending`/`In Progress` oleh Crew PIC, serta tab Tugas Crew) dengan gaya antarmuka soft modern.
+
+### Pertemuan 15 - 16 (Target Berikutnya)
+- Implementasi Gate 7 s.d. Gate 9 pada aplikasi Android Jetpack Compose (daftar Crew, ubah spesialisasi & penugasan PIC `UI-C1`; dokumentasi foto kamera/galeri + watermark Canvas + GPS + kompresi <= 1 MB + cache lokal `UI-D1` s.d. `UI-D3`; verifikasi mutu Approve/Reject `UI-V1`; serta rekap laporan & ekspor CSV lokal via SAF `UI-V2`).
 
 ## Cara Menjalankan Aplikasi
 
