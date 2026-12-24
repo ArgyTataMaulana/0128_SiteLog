@@ -1,16 +1,30 @@
 package com.argy.sitelog.apiservice
 
 import com.argy.sitelog.modeldata.ApiResponse
+import com.argy.sitelog.modeldata.CrewMemberItem
 import com.argy.sitelog.modeldata.LoginData
 import com.argy.sitelog.modeldata.LoginRequest
+import com.argy.sitelog.modeldata.ProjectDetail
+import com.argy.sitelog.modeldata.ProjectItem
+import com.argy.sitelog.modeldata.ProjectRequest
 import com.argy.sitelog.modeldata.RefreshData
 import com.argy.sitelog.modeldata.RefreshRequest
 import com.argy.sitelog.modeldata.RegisterData
 import com.argy.sitelog.modeldata.RegisterRequest
+import com.argy.sitelog.modeldata.TaskCreateRequest
+import com.argy.sitelog.modeldata.TaskDeleteData
+import com.argy.sitelog.modeldata.TaskItem
+import com.argy.sitelog.modeldata.TaskStatusUpdateRequest
+import com.argy.sitelog.modeldata.TaskUpdateRequest
 import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.DELETE
+import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.PUT
+import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface AuthRefreshApi {
     @POST("auth/refresh")
@@ -18,6 +32,7 @@ interface AuthRefreshApi {
 }
 
 interface ServiceApiSiteLog {
+    // Modul 1: Autentikasi (AUTH)
     @POST("auth/register")
     suspend fun register(@Body request: RegisterRequest): Response<ApiResponse<RegisterData>>
 
@@ -29,4 +44,68 @@ interface ServiceApiSiteLog {
 
     @POST("auth/logout")
     suspend fun logout(): Response<ApiResponse<Unit>>
+
+    // Modul 2: Manajemen Proyek Konstruksi (PRJ - CRUDS 1)
+    @GET("projects")
+    suspend fun getProjects(
+        @Query("search") search: String? = null
+    ): Response<ApiResponse<List<ProjectItem>>>
+
+    @GET("projects/{id}")
+    suspend fun getProjectDetail(
+        @Path("id") id: Int
+    ): Response<ApiResponse<ProjectDetail>>
+
+    @POST("projects")
+    suspend fun createProject(
+        @Body request: ProjectRequest
+    ): Response<ApiResponse<ProjectItem>>
+
+    @PUT("projects/{id}")
+    suspend fun updateProject(
+        @Path("id") id: Int,
+        @Body request: ProjectRequest
+    ): Response<ApiResponse<ProjectItem>>
+
+    @DELETE("projects/{id}")
+    suspend fun deleteProject(
+        @Path("id") id: Int
+    ): Response<ApiResponse<Unit>>
+
+    // Modul 3: Manajemen Item Pekerjaan / WBS (WBS - CRUDS 2)
+    @GET("projects/{id}/tasks")
+    suspend fun getProjectTasks(
+        @Path("id") projectId: Int,
+        @Query("search") search: String? = null,
+        @Query("category") category: String? = null
+    ): Response<ApiResponse<List<TaskItem>>>
+
+    @POST("projects/{id}/tasks")
+    suspend fun createTask(
+        @Path("id") projectId: Int,
+        @Body request: TaskCreateRequest
+    ): Response<ApiResponse<TaskItem>>
+
+    @PUT("tasks/{id}")
+    suspend fun updateTask(
+        @Path("id") taskId: Int,
+        @Body request: TaskUpdateRequest
+    ): Response<ApiResponse<TaskItem>>
+
+    @PUT("tasks/{id}")
+    suspend fun updateTaskStatus(
+        @Path("id") taskId: Int,
+        @Body request: TaskStatusUpdateRequest
+    ): Response<ApiResponse<TaskItem>>
+
+    @DELETE("tasks/{id}")
+    suspend fun deleteTask(
+        @Path("id") taskId: Int
+    ): Response<ApiResponse<TaskDeleteData>>
+
+    // Modul 4: Daftar Crew (dipakai dropdown PIC pada UI-T1 dan modul Tim Crew Gate 7)
+    @GET("crew")
+    suspend fun getCrewList(
+        @Query("search") search: String? = null
+    ): Response<ApiResponse<List<CrewMemberItem>>>
 }
