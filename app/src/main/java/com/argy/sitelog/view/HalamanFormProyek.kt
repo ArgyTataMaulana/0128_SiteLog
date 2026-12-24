@@ -33,6 +33,7 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -91,12 +92,31 @@ fun HalamanFormProyek(
     val white = colorResource(R.color.white)
 
     if (activeDateTarget != null) {
-        val initialMillis = if (activeDateTarget == "start") {
-            DateFormatter.isoDateToEpochMillis(uiState.startDate)
-        } else {
+        val isEndDateTarget = activeDateTarget == "end"
+        val initialMillis = if (isEndDateTarget) {
             DateFormatter.isoDateToEpochMillis(uiState.targetEndDate)
+        } else {
+            DateFormatter.isoDateToEpochMillis(uiState.startDate)
         }
-        val datePickerState = rememberDatePickerState(initialSelectedDateMillis = initialMillis)
+        val minEndMillis = if (isEndDateTarget) {
+            val startMillis = DateFormatter.isoDateToEpochMillis(uiState.startDate) ?: 0L
+            val todayMillis = DateFormatter.isoDateToEpochMillis(DateFormatter.todayIsoWib()) ?: 0L
+            if (!uiState.isEditMode || uiState.status != "Completed") {
+                maxOf(todayMillis, startMillis)
+            } else {
+                startMillis
+            }
+        } else {
+            Long.MIN_VALUE
+        }
+        val datePickerState = rememberDatePickerState(
+            initialSelectedDateMillis = initialMillis,
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                    return utcTimeMillis >= minEndMillis
+                }
+            }
+        )
         DatePickerDialog(
             onDismissRequest = { activeDateTarget = null },
             confirmButton = {

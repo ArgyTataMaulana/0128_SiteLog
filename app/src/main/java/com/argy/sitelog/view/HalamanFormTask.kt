@@ -40,6 +40,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -103,8 +104,15 @@ fun HalamanFormTask(
     val white = colorResource(R.color.white)
 
     if (showDueDatePicker) {
+        val todayMillis = DateFormatter.isoDateToEpochMillis(DateFormatter.todayIsoWib()) ?: 0L
+        val minDueMillis = if (!uiState.isEditMode) todayMillis else Long.MIN_VALUE
         val datePickerState = rememberDatePickerState(
-            initialSelectedDateMillis = DateFormatter.isoDateToEpochMillis(uiState.dueDate)
+            initialSelectedDateMillis = DateFormatter.isoDateToEpochMillis(uiState.dueDate),
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                    return utcTimeMillis >= minDueMillis
+                }
+            }
         )
         DatePickerDialog(
             onDismissRequest = { showDueDatePicker = false },

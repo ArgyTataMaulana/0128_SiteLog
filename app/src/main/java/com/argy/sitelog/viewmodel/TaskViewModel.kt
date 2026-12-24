@@ -11,6 +11,7 @@ import com.argy.sitelog.modeldata.TaskUpdateRequest
 import com.argy.sitelog.repositori.DataResult
 import com.argy.sitelog.repositori.RepositoryProyek
 import com.argy.sitelog.repositori.RepositoryTask
+import com.argy.sitelog.util.DateFormatter
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -50,11 +51,13 @@ class FormTaskViewModel(
     val uiState: StateFlow<FormTaskUiState> = _uiState.asStateFlow()
 
     private var loadedKey: Pair<Int, Int>? = null
+    private var originalDueDate: String = ""
 
     fun initForm(projectId: Int, taskId: Int) {
         val key = projectId to taskId
         if (loadedKey == key) return
         loadedKey = key
+        originalDueDate = ""
 
         viewModelScope.launch {
             _uiState.value = FormTaskUiState(
@@ -72,6 +75,7 @@ class FormTaskViewModel(
                     if (taskId > 0) {
                         val existing = project.tasks.firstOrNull { it.id == taskId }
                         if (existing != null) {
+                            originalDueDate = existing.dueDate.orEmpty()
                             _uiState.update {
                                 it.copy(
                                     projectName = project.name,
@@ -161,6 +165,7 @@ class FormTaskViewModel(
 
         var titleErr: String? = null
         var catErr: String? = null
+        var dueErr: String? = null
 
         if (titleTrimmed.isEmpty()) {
             titleErr = "Judul task wajib diisi"
@@ -172,11 +177,18 @@ class FormTaskViewModel(
             catErr = "Pilih kategori pekerjaan yang valid"
         }
 
-        if (titleErr != null || catErr != null) {
+        val todayIso = DateFormatter.todayIsoWib()
+        val enforceFutureDue = !current.isEditMode || dueTrimmed != originalDueDate
+        if (dueTrimmed.isNotEmpty() && enforceFutureDue && dueTrimmed < todayIso) {
+            dueErr = "Tenggat penyelesaian tidak boleh sebelum hari ini"
+        }
+
+        if (titleErr != null || catErr != null || dueErr != null) {
             _uiState.update {
                 it.copy(
                     titleError = titleErr,
-                    categoryError = catErr
+                    categoryError = catErr,
+                    dueDateError = dueErr
                 )
             }
             return

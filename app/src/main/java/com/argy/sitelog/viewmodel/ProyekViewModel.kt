@@ -109,6 +109,7 @@ class FormProyekViewModel(
     val uiState: StateFlow<FormProyekUiState> = _uiState.asStateFlow()
 
     private var loadedProjectId: Int = Int.MIN_VALUE
+    private var originalTargetEndDate: String = ""
 
     fun initForm(projectId: Int) {
         if (loadedProjectId == projectId) return
@@ -116,6 +117,7 @@ class FormProyekViewModel(
 
         if (projectId <= 0) {
             val today = DateFormatter.todayIsoWib()
+            originalTargetEndDate = ""
             _uiState.value = FormProyekUiState(
                 projectId = -1,
                 startDate = today,
@@ -136,6 +138,7 @@ class FormProyekViewModel(
             when (val result = repositoryProyek.getProjectDetail(projectId)) {
                 is DataResult.Success -> {
                     val p = result.data
+                    originalTargetEndDate = p.targetEndDate
                     _uiState.update {
                         it.copy(
                             projectId = p.id,
@@ -233,10 +236,16 @@ class FormProyekViewModel(
             startErr = "Tanggal mulai wajib diisi"
         }
 
+        val todayIso = DateFormatter.todayIsoWib()
+        val enforceFutureEndDate = !current.isEditMode ||
+            (current.status != "Completed" && endTrimmed != originalTargetEndDate)
+
         if (endTrimmed.isEmpty()) {
             endErr = "Tanggal target selesai wajib diisi"
         } else if (startTrimmed.isNotEmpty() && endTrimmed < startTrimmed) {
             endErr = "Tanggal target selesai tidak boleh sebelum tanggal mulai"
+        } else if (enforceFutureEndDate && endTrimmed < todayIso) {
+            endErr = "Tanggal target selesai tidak boleh sebelum hari ini"
         }
 
         if (nameErr != null || clientErr != null || locationErr != null || startErr != null || endErr != null) {
