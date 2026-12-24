@@ -95,6 +95,9 @@ object PenyediaViewModel {
         initializer {
             TugasCrewViewModel(aplikasiSiteLog().container.repositoryTask)
         }
+        initializer {
+            TimCrewViewModel(aplikasiSiteLog().container.repositoryCrew)
+        }
     }
 }
 
