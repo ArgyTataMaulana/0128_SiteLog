@@ -68,6 +68,33 @@ object PenyediaViewModel {
         initializer {
             RegisterViewModel(aplikasiSiteLog().container.repositoryAuth)
         }
+        initializer {
+            DaftarProyekViewModel(aplikasiSiteLog().container.repositoryProyek)
+        }
+        initializer {
+            FormProyekViewModel(aplikasiSiteLog().container.repositoryProyek)
+        }
+        initializer {
+            DetailProyekViewModel(
+                aplikasiSiteLog().container.repositoryProyek,
+                aplikasiSiteLog().container.repositoryTask
+            )
+        }
+        initializer {
+            FormTaskViewModel(
+                aplikasiSiteLog().container.repositoryProyek,
+                aplikasiSiteLog().container.repositoryTask
+            )
+        }
+        initializer {
+            DetailTaskViewModel(
+                aplikasiSiteLog().container.repositoryProyek,
+                aplikasiSiteLog().container.repositoryTask
+            )
+        }
+        initializer {
+            TugasCrewViewModel(aplikasiSiteLog().container.repositoryTask)
+        }
     }
 }
 
