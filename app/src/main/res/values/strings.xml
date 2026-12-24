@@ -208,4 +208,25 @@
 
     <string name="kosong_tugas_crew_judul">Belum ada tugas aktif</string>
     <string name="kosong_tugas_crew_desc">Saat Supervisor menugaskan item pekerjaan kepada Anda, daftar tugas akan muncul di sini.</string>
+
+    <!-- Modul 4: Tim Lapangan Crew & Penugasan PIC (UI-C1) -->
+    <string name="hint_cari_crew">Cari nama Crew...</string>
+    <string name="label_badge_crew">Crew</string>
+    <string name="label_task_aktif_format">%1$d Task Aktif</string>
+    <string name="tombol_kelola_crew">Ubah Spesialisasi / Tetapkan PIC</string>
+    <string name="kosong_crew_judul">Belum ada akun Crew</string>
+    <string name="kosong_crew_desc">Akun Crew yang mendaftar melalui halaman registrasi akan muncul otomatis di sini.</string>
+    <string name="kosong_cari_crew_judul">Crew tidak ditemukan</string>
+    <string name="kosong_cari_crew_desc">Coba kata kunci nama Crew yang lain.</string>
+    <string name="label_ubah_spesialisasi_section">UBAH SPESIALISASI CREW</string>
+    <string name="tombol_simpan_spesialisasi">Simpan Spesialisasi</string>
+    <string name="label_task_dipegang_section">TASK DIPEGANG CREW INI</string>
+    <string name="kosong_task_dipegang">Belum ada task yang ditugaskan ke Crew ini.</string>
+    <string name="tombol_copot_pic">Copot PIC</string>
+    <string name="judul_dialog_copot_pic">Copot Penugasan PIC?</string>
+    <string name="pesan_dialog_copot_pic">Penugasan PIC pada task ini akan dikosongkan. Akun Crew tidak ikut dihapus.</string>
+    <string name="label_tetapkan_pic_section">TETAPKAN / GANTI PIC PADA TASK</string>
+    <string name="hint_pilih_task_pic">Pilih task yang ingin ditugaskan</string>
+    <string name="kosong_task_tersedia_pic">Semua task sudah dipegang Crew ini atau belum ada task.</string>
+    <string name="tombol_tetapkan_pic">Tetapkan sebagai PIC</string>
 </resources>

@@ -75,6 +75,7 @@ import com.argy.sitelog.view.HalamanFormProyek
 import com.argy.sitelog.view.HalamanFormTask
 import com.argy.sitelog.view.HalamanLogin
 import com.argy.sitelog.view.HalamanRegister
+import com.argy.sitelog.view.HalamanTimCrew
 import com.argy.sitelog.view.HalamanTugasCrew
 import com.argy.sitelog.view.OpsiUnggahCepat
 import com.argy.sitelog.view.RadialUploadMenuOverlay
@@ -443,10 +444,14 @@ private fun BerandaUtamaShell(
                 }
 
                 composable(DestinasiTimCrew.route) {
-                    PlaceholderModulTab(
-                        judul = stringResource(DestinasiTimCrew.titleRes),
-                        subjudul = stringResource(R.string.sub_tim_crew),
-                        deskripsi = stringResource(R.string.desc_gate7_crew)
+                    HalamanTimCrew(
+                        onShowMessage = showMessage,
+                        onAssignmentChanged = {
+                            runCatching {
+                                mainNavController.getBackStackEntry(DestinasiProyek.route)
+                                    .savedStateHandle[KEY_SHOULD_REFRESH] = true
+                            }
+                        }
                     )
                 }
                 composable(DestinasiDokumentasiCrew.route) {
