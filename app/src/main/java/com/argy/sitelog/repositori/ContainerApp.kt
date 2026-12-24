@@ -16,6 +16,8 @@ interface ContainerApp {
     val tokenManager: TokenManager
     val serviceApiSiteLog: ServiceApiSiteLog
     val repositoryAuth: RepositoryAuth
+    val repositoryProyek: RepositoryProyek
+    val repositoryTask: RepositoryTask
 }
 
 class DefaultContainerApp(context: Context) : ContainerApp {
@@ -65,10 +67,18 @@ class DefaultContainerApp(context: Context) : ContainerApp {
         NetworkRepositoryAuth(serviceApiSiteLog, tokenManager)
     }
 
+    override val repositoryProyek: RepositoryProyek by lazy {
+        NetworkRepositoryProyek(serviceApiSiteLog)
+    }
+
+    override val repositoryTask: RepositoryTask by lazy {
+        NetworkRepositoryTask(serviceApiSiteLog)
+    }
+
     companion object {
         // Emulator Android Studio: http://10.0.2.2:8000/api/
         // HP fisik via USB (adb reverse tcp:8000 tcp:8000): http://127.0.0.1:8000/api/
-        const val BASE_URL = "http://10.0.2.2:8000/api/"
+        const val BASE_URL = "http://10.69.8.10:8000/api/"
         private const val TIMEOUT_SECONDS = 30L
     }
 }
