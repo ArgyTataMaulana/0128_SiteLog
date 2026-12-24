@@ -112,6 +112,100 @@
     <string name="profil_dan_keluar">Profil dan Keluar</string>
     <string name="hapus">Hapus</string>
     <string name="batal">Batal</string>
+    <string name="pilih">Pilih</string>
+    <string name="edit">Ubah</string>
+    <string name="muat_ulang">Muat ulang</string>
+    <string name="bersihkan_pencarian">Bersihkan pencarian</string>
     <string name="loading">Memuat data...</string>
     <string name="coba_lagi">Coba Lagi</string>
+    <string name="semua">Semua</string>
+
+    <!-- Modul 2: Proyek (UI-P1, UI-P2, UI-P3) -->
+    <string name="hint_cari_proyek">Cari proyek atau klien...</string>
+    <string name="label_progress_fisik_format">Progress fisik (%1$d/%2$d Task Completed)</string>
+    <string name="label_task_completed_format">%1$d dari %2$d task Completed</string>
+    <string name="tombol_buka_proyek">Buka Proyek</string>
+    <string name="tombol_tambah_proyek">Tambah Proyek</string>
+    <string name="kosong_proyek_judul">Belum ada proyek</string>
+    <string name="kosong_proyek_desc_sup">Tambahkan proyek konstruksi pertama menggunakan tombol Tambah Proyek di bawah.</string>
+    <string name="kosong_proyek_desc_crew">Belum ada proyek dengan tugas yang ditugaskan kepada Anda saat ini.</string>
+    <string name="kosong_cari_proyek_judul">Proyek tidak ditemukan</string>
+    <string name="kosong_cari_proyek_desc">Coba kata kunci nama proyek atau klien yang lain.</string>
+    <string name="info_akses_proyek_crew">Anda hanya melihat proyek yang memiliki item pekerjaan ditugaskan kepada Anda.</string>
+
+    <string name="title_tambah_proyek">Tambah Proyek</string>
+    <string name="title_edit_proyek">Ubah Proyek</string>
+    <string name="sub_form_proyek">Informasi dasar proyek konstruksi</string>
+    <string name="label_nama_proyek">NAMA PROYEK *</string>
+    <string name="hint_nama_proyek">Gedung Lab Teknik UMY</string>
+    <string name="label_klien_proyek">KLIEN / PEMILIK PROYEK</string>
+    <string name="hint_klien_proyek">Universitas Muhammadiyah Yogyakarta</string>
+    <string name="label_lokasi_proyek">LOKASI PROYEK</string>
+    <string name="hint_lokasi_proyek">Tamantirto, Bantul, DIY</string>
+    <string name="label_tanggal_mulai">TANGGAL MULAI *</string>
+    <string name="label_target_selesai">TARGET SELESAI *</string>
+    <string name="label_status_proyek">STATUS PROYEK</string>
+    <string name="info_progres_otomatis_proyek">Progress dihitung otomatis dari task Completed dibagi total task. Proyek tanpa task memiliki progress 0%%.</string>
+    <string name="tombol_simpan_proyek">Simpan Proyek</string>
+    <string name="tombol_perbarui_proyek">Simpan Perubahan</string>
+
+    <string name="title_detail_proyek">Detail Proyek</string>
+    <string name="sub_detail_proyek">Ringkasan progres dan daftar WBS</string>
+    <string name="label_ringkasan_proyek">Ringkasan Proyek (WIB)</string>
+    <string name="tombol_rekap_csv">Rekap CSV</string>
+    <string name="msg_rekap_csv_gate9">Ekspor Rekap Laporan CSV (UI-V2) akan diaktifkan pada Gate 9.</string>
+    <string name="label_jadwal_proyek">Jadwal</string>
+    <string name="judul_dialog_hapus_proyek">Hapus Proyek?</string>
+    <string name="pesan_dialog_hapus_proyek">Menghapus proyek ini akan menghapus seluruh item pekerjaan (WBS) dan seluruh dokumentasi foto terkait secara permanen.</string>
+
+    <!-- Modul 3: WBS / Item Pekerjaan (UI-T1, UI-T2, Tugas Crew) -->
+    <string name="label_daftar_wbs">Daftar Item Pekerjaan (WBS)</string>
+    <string name="hint_cari_task">Cari item pekerjaan (WBS)...</string>
+    <string name="tombol_tambah_task">Tambah Item Pekerjaan</string>
+    <string name="label_pic_format">PIC: %1$s</string>
+    <string name="label_pic_belum">Belum ditugaskan</string>
+    <string name="label_tenggat_format">Tenggat: %1$s</string>
+    <string name="label_jumlah_foto_format">%1$d foto</string>
+    <string name="kosong_task_judul">Belum ada item pekerjaan</string>
+    <string name="kosong_task_desc_sup">Tambahkan item pekerjaan (WBS) untuk mulai memantau progres proyek.</string>
+    <string name="kosong_task_desc_crew">Belum ada item pekerjaan yang ditugaskan kepada Anda pada proyek ini.</string>
+    <string name="kosong_cari_task_judul">Item pekerjaan tidak ditemukan</string>
+    <string name="kosong_cari_task_desc">Coba ubah kata kunci pencarian atau pilih kategori lain.</string>
+
+    <string name="title_tambah_task">Tambah Item Pekerjaan</string>
+    <string name="title_edit_task">Ubah Item Pekerjaan</string>
+    <string name="sub_form_task">Work Breakdown Structure (WBS)</string>
+    <string name="label_judul_task">JUDUL TASK (WBS) *</string>
+    <string name="hint_judul_task">Inspeksi APD &amp; Scaffolding Lantai 2</string>
+    <string name="label_deskripsi_task">DESKRIPSI PEKERJAAN</string>
+    <string name="hint_deskripsi_task">Cek helm, body harness, dan pengunci scaffolding zona timur.</string>
+    <string name="label_kategori_task">KATEGORI PEKERJAAN *</string>
+    <string name="label_tenggat_task">TENGGAT PENYELESAIAN</string>
+    <string name="hint_pilih_tanggal">Pilih tanggal (opsional)</string>
+    <string name="label_pic_crew">PIC CREW LAPANGAN</string>
+    <string name="label_status_task">STATUS TASK</string>
+    <string name="info_br3_task_baru">Task baru otomatis berstatus Pending. Status Completed ditetapkan sistem bila task memiliki dokumentasi Approved (BR-3).</string>
+    <string name="info_br3_task_edit">Completed tidak dapat dipilih manual. Sistem menetapkan status Completed bila task memiliki dokumentasi Approved (BR-3).</string>
+    <string name="info_br3_task_locked">Status task sudah Completed (terkunci sesuai BR-3). Status hanya bisa dikembalikan lewat pencabutan verifikasi dokumentasi.</string>
+    <string name="tombol_simpan_task">Simpan Task</string>
+
+    <string name="title_detail_task">Detail Task</string>
+    <string name="sub_detail_task">Rincian item pekerjaan lapangan</string>
+    <string name="label_proyek_induk">Proyek</string>
+    <string name="label_instruksi_task">Instruksi Pekerjaan</string>
+    <string name="label_tidak_ada_deskripsi">Tidak ada catatan instruksi tambahan.</string>
+    <string name="label_perbarui_status_task">PERBARUI STATUS TASK</string>
+    <string name="info_status_crew">Crew hanya boleh memilih Pending atau In Progress. Status Completed ditentukan otomatis oleh sistem setelah dokumentasi disetujui (BR-3).</string>
+    <string name="tombol_simpan_status">Simpan Status</string>
+    <string name="tombol_buka_galeri_doc">Buka Galeri Dokumentasi</string>
+    <string name="tombol_ambil_foto_bukti">Ambil Foto Bukti</string>
+    <string name="tombol_edit_task">Edit Task</string>
+    <string name="tombol_hapus_task">Hapus Task</string>
+    <string name="msg_galeri_doc_gate8">Galeri Dokumentasi (UI-D1) akan diaktifkan pada Gate 8.</string>
+    <string name="msg_ambil_foto_gate8">Ambil Foto Bukti &amp; Watermark (UI-D2) akan diaktifkan pada Gate 8.</string>
+    <string name="judul_dialog_hapus_task">Hapus Item Pekerjaan?</string>
+    <string name="pesan_dialog_hapus_task">Menghapus task ini akan ikut menghapus seluruh dokumentasi foto terkait dan menghitung ulang persentase progres proyek secara otomatis.</string>
+
+    <string name="kosong_tugas_crew_judul">Belum ada tugas aktif</string>
+    <string name="kosong_tugas_crew_desc">Saat Supervisor menugaskan item pekerjaan kepada Anda, daftar tugas akan muncul di sini.</string>
 </resources>
