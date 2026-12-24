@@ -1,7 +1,9 @@
 package com.argy.sitelog.apiservice
 
 import com.argy.sitelog.modeldata.ApiResponse
+import com.argy.sitelog.modeldata.AssignPicRequest
 import com.argy.sitelog.modeldata.CrewMemberItem
+import com.argy.sitelog.modeldata.CrewSpecializationData
 import com.argy.sitelog.modeldata.LoginData
 import com.argy.sitelog.modeldata.LoginRequest
 import com.argy.sitelog.modeldata.ProjectDetail
@@ -11,11 +13,13 @@ import com.argy.sitelog.modeldata.RefreshData
 import com.argy.sitelog.modeldata.RefreshRequest
 import com.argy.sitelog.modeldata.RegisterData
 import com.argy.sitelog.modeldata.RegisterRequest
+import com.argy.sitelog.modeldata.TaskAssigneeData
 import com.argy.sitelog.modeldata.TaskCreateRequest
 import com.argy.sitelog.modeldata.TaskDeleteData
 import com.argy.sitelog.modeldata.TaskItem
 import com.argy.sitelog.modeldata.TaskStatusUpdateRequest
 import com.argy.sitelog.modeldata.TaskUpdateRequest
+import com.argy.sitelog.modeldata.UpdateSpecializationRequest
 import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.Body
@@ -103,9 +107,26 @@ interface ServiceApiSiteLog {
         @Path("id") taskId: Int
     ): Response<ApiResponse<TaskDeleteData>>
 
-    // Modul 4: Daftar Crew (dipakai dropdown PIC pada UI-T1 dan modul Tim Crew Gate 7)
+    // Modul 4: Penugasan dan Manajemen Tim Lapangan (ASG - CRUDS 3)
     @GET("crew")
     suspend fun getCrewList(
         @Query("search") search: String? = null
     ): Response<ApiResponse<List<CrewMemberItem>>>
+
+    @PUT("crew/{id}")
+    suspend fun updateCrewSpecialization(
+        @Path("id") crewId: Int,
+        @Body request: UpdateSpecializationRequest
+    ): Response<ApiResponse<CrewSpecializationData>>
+
+    @PUT("tasks/{id}/assignee")
+    suspend fun assignTaskPic(
+        @Path("id") taskId: Int,
+        @Body request: AssignPicRequest
+    ): Response<ApiResponse<TaskAssigneeData>>
+
+    @DELETE("tasks/{id}/assignee")
+    suspend fun unassignTaskPic(
+        @Path("id") taskId: Int
+    ): Response<ApiResponse<TaskAssigneeData>>
 }
