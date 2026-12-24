@@ -45,13 +45,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.argy.sitelog.R
 import com.argy.sitelog.modeldata.UserProfile
+import com.argy.sitelog.uicontroller.route.DestinasiDetailProyek
+import com.argy.sitelog.uicontroller.route.DestinasiDetailTask
 import com.argy.sitelog.uicontroller.route.DestinasiDokumentasiCrew
+import com.argy.sitelog.uicontroller.route.DestinasiFormProyek
+import com.argy.sitelog.uicontroller.route.DestinasiFormTask
 import com.argy.sitelog.uicontroller.route.DestinasiLaporan
 import com.argy.sitelog.uicontroller.route.DestinasiLogin
 import com.argy.sitelog.uicontroller.route.DestinasiProfil
@@ -61,8 +68,14 @@ import com.argy.sitelog.uicontroller.route.DestinasiTimCrew
 import com.argy.sitelog.uicontroller.route.DestinasiTugasCrew
 import com.argy.sitelog.uicontroller.route.DestinasiVerifikasi
 import com.argy.sitelog.view.DialogKonfirmasiHapus
+import com.argy.sitelog.view.HalamanDaftarProyek
+import com.argy.sitelog.view.HalamanDetailProyek
+import com.argy.sitelog.view.HalamanDetailTask
+import com.argy.sitelog.view.HalamanFormProyek
+import com.argy.sitelog.view.HalamanFormTask
 import com.argy.sitelog.view.HalamanLogin
 import com.argy.sitelog.view.HalamanRegister
+import com.argy.sitelog.view.HalamanTugasCrew
 import com.argy.sitelog.view.OpsiUnggahCepat
 import com.argy.sitelog.view.RadialUploadMenuOverlay
 import com.argy.sitelog.view.SiteLogBottomBar
@@ -73,6 +86,8 @@ import com.argy.sitelog.viewmodel.PenyediaViewModel
 import com.argy.sitelog.viewmodel.SessionUiState
 import com.argy.sitelog.viewmodel.SessionViewModel
 import kotlinx.coroutines.launch
+
+private const val KEY_SHOULD_REFRESH = "should_refresh"
 
 @Composable
 fun SiteLogApp(
@@ -143,6 +158,18 @@ fun SiteLogApp(
     }
 }
 
+private fun tandaiRefreshParent(navController: NavHostController) {
+    navController.previousBackStackEntry?.savedStateHandle?.set(KEY_SHOULD_REFRESH, true)
+    runCatching {
+        navController.getBackStackEntry(DestinasiProyek.route)
+            .savedStateHandle[KEY_SHOULD_REFRESH] = true
+    }
+    runCatching {
+        navController.getBackStackEntry(DestinasiTugasCrew.route)
+            .savedStateHandle[KEY_SHOULD_REFRESH] = true
+    }
+}
+
 @Composable
 private fun BerandaUtamaShell(
     user: UserProfile,
@@ -156,18 +183,29 @@ private fun BerandaUtamaShell(
     val coroutineScope = rememberCoroutineScope()
     val isSupervisor = user.role.equals("SUPERVISOR", ignoreCase = true)
 
-    val topSubtitle = when (currentRoute) {
-        DestinasiProyek.route -> if (isSupervisor) {
+    val isSubScreen = currentRoute.startsWith("proyek_form") ||
+        currentRoute.startsWith("proyek_detail") ||
+        currentRoute.startsWith("task_form") ||
+        currentRoute.startsWith("task_detail")
+
+    val isOnSupervisorProfile = isSupervisor && currentRoute == DestinasiProfil.route
+
+    val topSubtitle = when {
+        currentRoute == DestinasiProyek.route -> if (isSupervisor) {
             stringResource(R.string.sub_proyek_sup)
         } else {
             stringResource(R.string.sub_proyek_crew)
         }
-        DestinasiTimCrew.route -> stringResource(R.string.sub_tim_crew)
-        DestinasiVerifikasi.route -> stringResource(R.string.sub_verifikasi)
-        DestinasiLaporan.route -> stringResource(R.string.sub_laporan)
-        DestinasiTugasCrew.route -> stringResource(R.string.sub_tugas_crew)
-        DestinasiDokumentasiCrew.route -> stringResource(R.string.sub_dokumentasi)
-        DestinasiProfil.route -> stringResource(R.string.sub_profil)
+        currentRoute.startsWith("proyek_form") -> stringResource(R.string.sub_form_proyek)
+        currentRoute.startsWith("proyek_detail") -> stringResource(R.string.sub_detail_proyek)
+        currentRoute.startsWith("task_form") -> stringResource(R.string.sub_form_task)
+        currentRoute.startsWith("task_detail") -> stringResource(R.string.sub_detail_task)
+        currentRoute == DestinasiTimCrew.route -> stringResource(R.string.sub_tim_crew)
+        currentRoute == DestinasiVerifikasi.route -> stringResource(R.string.sub_verifikasi)
+        currentRoute == DestinasiLaporan.route -> stringResource(R.string.sub_laporan)
+        currentRoute == DestinasiTugasCrew.route -> stringResource(R.string.sub_tugas_crew)
+        currentRoute == DestinasiDokumentasiCrew.route -> stringResource(R.string.sub_dokumentasi)
+        currentRoute == DestinasiProfil.route -> stringResource(R.string.sub_profil)
         else -> stringResource(R.string.subtitle_app)
     }
 
@@ -177,6 +215,12 @@ private fun BerandaUtamaShell(
     val msgDefault = stringResource(R.string.msg_quick_default)
     var isUploadDialExpanded by remember { mutableStateOf(false) }
 
+    val showMessage: (String) -> Unit = { pesan ->
+        coroutineScope.launch {
+            snackbarHostState.showSnackbar(pesan)
+        }
+    }
+
     val handleQuickUpload: (OpsiUnggahCepat?) -> Unit = { opsi ->
         val pesan = when (opsi) {
             OpsiUnggahCepat.KAMERA -> msgKamera
@@ -184,22 +228,19 @@ private fun BerandaUtamaShell(
             OpsiUnggahCepat.INSIDENTAL -> msgInsidental
             null -> msgDefault
         }
-        coroutineScope.launch {
-            snackbarHostState.showSnackbar(pesan)
-        }
+        showMessage(pesan)
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             containerColor = colorResource(R.color.sitelog_background),
             topBar = {
-                val isOnSupervisorProfile = isSupervisor && currentRoute == DestinasiProfil.route
                 SiteLogTopAppBar(
                     title = stringResource(R.string.app_name),
                     subtitle = topSubtitle,
-                    showBack = isOnSupervisorProfile,
+                    showBack = isSubScreen || isOnSupervisorProfile,
                     onBack = { mainNavController.popBackStack() },
-                    onProfileClick = if (isSupervisor && !isOnSupervisorProfile) {
+                    onProfileClick = if (isSupervisor && !isOnSupervisorProfile && !isSubScreen) {
                         {
                             mainNavController.navigate(DestinasiProfil.route) {
                                 launchSingleTop = true
@@ -211,21 +252,23 @@ private fun BerandaUtamaShell(
                 )
             },
             bottomBar = {
-                SiteLogBottomBar(
-                    role = user.role,
-                    currentRoute = currentRoute,
-                    onNavigate = { targetRoute ->
-                        isUploadDialExpanded = false
-                        mainNavController.navigate(targetRoute) {
-                            popUpTo(DestinasiProyek.route) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
-                    onQuickUpload = handleQuickUpload,
-                    isUploadDialExpanded = isUploadDialExpanded,
-                    onUploadDialExpandedChange = { isUploadDialExpanded = it }
-                )
+                if (!isSubScreen) {
+                    SiteLogBottomBar(
+                        role = user.role,
+                        currentRoute = currentRoute,
+                        onNavigate = { targetRoute ->
+                            isUploadDialExpanded = false
+                            mainNavController.navigate(targetRoute) {
+                                popUpTo(DestinasiProyek.route) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        onQuickUpload = handleQuickUpload,
+                        isUploadDialExpanded = isUploadDialExpanded,
+                        onUploadDialExpandedChange = { isUploadDialExpanded = it }
+                    )
+                }
             },
             snackbarHost = { SnackbarHost(snackbarHostState) }
         ) { innerPadding ->
@@ -234,22 +277,171 @@ private fun BerandaUtamaShell(
                 startDestination = DestinasiProyek.route,
                 modifier = Modifier.padding(innerPadding)
             ) {
-                composable(DestinasiProyek.route) {
-                    PlaceholderModulTab(
-                        judul = stringResource(
-                            if (isSupervisor) R.string.title_daftar_proyek else R.string.title_proyek_ditugaskan
-                        ),
-                        subjudul = "Halo, ${user.name} (${user.role})",
-                        deskripsi = stringResource(R.string.desc_gate6_proyek)
+                composable(DestinasiProyek.route) { entry ->
+                    val shouldRefresh by entry.savedStateHandle
+                        .getStateFlow(KEY_SHOULD_REFRESH, false)
+                        .collectAsState()
+                    HalamanDaftarProyek(
+                        isSupervisor = isSupervisor,
+                        userName = user.name,
+                        refreshSignal = shouldRefresh,
+                        onConsumeRefresh = {
+                            entry.savedStateHandle[KEY_SHOULD_REFRESH] = false
+                        },
+                        onOpenProject = { projectId ->
+                            mainNavController.navigate(DestinasiDetailProyek.createRoute(projectId))
+                        },
+                        onAddProject = {
+                            mainNavController.navigate(DestinasiFormProyek.createRoute())
+                        }
                     )
                 }
-                composable(DestinasiTugasCrew.route) {
-                    PlaceholderModulTab(
-                        judul = stringResource(DestinasiTugasCrew.titleRes),
-                        subjudul = "${stringResource(R.string.label_spesialisasi_profil)}: ${user.specialization}",
-                        deskripsi = stringResource(R.string.desc_gate6_tugas)
+
+                composable(
+                    route = DestinasiFormProyek.route,
+                    arguments = listOf(
+                        navArgument(DestinasiFormProyek.ARG_PROJECT_ID) {
+                            type = NavType.IntType
+                            defaultValue = -1
+                        }
+                    )
+                ) { entry ->
+                    val projectId = entry.arguments?.getInt(DestinasiFormProyek.ARG_PROJECT_ID) ?: -1
+                    HalamanFormProyek(
+                        projectId = projectId,
+                        onSaved = { msg ->
+                            tandaiRefreshParent(mainNavController)
+                            mainNavController.popBackStack()
+                            showMessage(msg)
+                        }
                     )
                 }
+
+                composable(
+                    route = DestinasiDetailProyek.route,
+                    arguments = listOf(
+                        navArgument(DestinasiDetailProyek.ARG_PROJECT_ID) {
+                            type = NavType.IntType
+                        }
+                    )
+                ) { entry ->
+                    val projectId = entry.arguments?.getInt(DestinasiDetailProyek.ARG_PROJECT_ID) ?: -1
+                    val shouldRefresh by entry.savedStateHandle
+                        .getStateFlow(KEY_SHOULD_REFRESH, false)
+                        .collectAsState()
+                    HalamanDetailProyek(
+                        projectId = projectId,
+                        isSupervisor = isSupervisor,
+                        refreshSignal = shouldRefresh,
+                        onConsumeRefresh = {
+                            entry.savedStateHandle[KEY_SHOULD_REFRESH] = false
+                        },
+                        onEditProject = { id ->
+                            mainNavController.navigate(DestinasiFormProyek.createRoute(id))
+                        },
+                        onProjectDeleted = { msg ->
+                            tandaiRefreshParent(mainNavController)
+                            mainNavController.popBackStack()
+                            showMessage(msg)
+                        },
+                        onAddTask = { id ->
+                            mainNavController.navigate(DestinasiFormTask.createRoute(projectId = id))
+                        },
+                        onOpenTask = { projId, taskId ->
+                            mainNavController.navigate(
+                                DestinasiDetailTask.createRoute(projectId = projId, taskId = taskId)
+                            )
+                        },
+                        onShowMessage = showMessage
+                    )
+                }
+
+                composable(
+                    route = DestinasiFormTask.route,
+                    arguments = listOf(
+                        navArgument(DestinasiFormTask.ARG_PROJECT_ID) {
+                            type = NavType.IntType
+                        },
+                        navArgument(DestinasiFormTask.ARG_TASK_ID) {
+                            type = NavType.IntType
+                            defaultValue = -1
+                        }
+                    )
+                ) { entry ->
+                    val projectId = entry.arguments?.getInt(DestinasiFormTask.ARG_PROJECT_ID) ?: -1
+                    val taskId = entry.arguments?.getInt(DestinasiFormTask.ARG_TASK_ID) ?: -1
+                    HalamanFormTask(
+                        projectId = projectId,
+                        taskId = taskId,
+                        onSaved = { msg ->
+                            tandaiRefreshParent(mainNavController)
+                            mainNavController.popBackStack()
+                            showMessage(msg)
+                        }
+                    )
+                }
+
+                composable(
+                    route = DestinasiDetailTask.route,
+                    arguments = listOf(
+                        navArgument(DestinasiDetailTask.ARG_PROJECT_ID) {
+                            type = NavType.IntType
+                        },
+                        navArgument(DestinasiDetailTask.ARG_TASK_ID) {
+                            type = NavType.IntType
+                        }
+                    )
+                ) { entry ->
+                    val projectId = entry.arguments?.getInt(DestinasiDetailTask.ARG_PROJECT_ID) ?: -1
+                    val taskId = entry.arguments?.getInt(DestinasiDetailTask.ARG_TASK_ID) ?: -1
+                    val shouldRefresh by entry.savedStateHandle
+                        .getStateFlow(KEY_SHOULD_REFRESH, false)
+                        .collectAsState()
+                    HalamanDetailTask(
+                        projectId = projectId,
+                        taskId = taskId,
+                        currentUserId = user.id,
+                        isSupervisor = isSupervisor,
+                        refreshSignal = shouldRefresh,
+                        onConsumeRefresh = {
+                            entry.savedStateHandle[KEY_SHOULD_REFRESH] = false
+                        },
+                        onEditTask = { projId, tId ->
+                            mainNavController.navigate(
+                                DestinasiFormTask.createRoute(projectId = projId, taskId = tId)
+                            )
+                        },
+                        onTaskDeleted = { msg ->
+                            tandaiRefreshParent(mainNavController)
+                            mainNavController.popBackStack()
+                            showMessage(msg)
+                        },
+                        onStatusUpdated = { msg ->
+                            tandaiRefreshParent(mainNavController)
+                            showMessage(msg)
+                        },
+                        onShowMessage = showMessage
+                    )
+                }
+
+                composable(DestinasiTugasCrew.route) { entry ->
+                    val shouldRefresh by entry.savedStateHandle
+                        .getStateFlow(KEY_SHOULD_REFRESH, false)
+                        .collectAsState()
+                    HalamanTugasCrew(
+                        specialization = user.specialization,
+                        refreshSignal = shouldRefresh,
+                        onConsumeRefresh = {
+                            entry.savedStateHandle[KEY_SHOULD_REFRESH] = false
+                        },
+                        onOpenTask = { projId, taskId ->
+                            mainNavController.navigate(
+                                DestinasiDetailTask.createRoute(projectId = projId, taskId = taskId)
+                            )
+                        }
+                    )
+                }
+
                 composable(DestinasiTimCrew.route) {
                     PlaceholderModulTab(
                         judul = stringResource(DestinasiTimCrew.titleRes),
@@ -288,7 +480,7 @@ private fun BerandaUtamaShell(
             }
         }
 
-        if (!isSupervisor) {
+        if (!isSupervisor && !isSubScreen) {
             RadialUploadMenuOverlay(
                 expanded = isUploadDialExpanded,
                 onDismiss = { isUploadDialExpanded = false },

@@ -7,6 +7,41 @@ object DestinasiProyek : DestinasiNavigasi {
     override val titleRes: Int = R.string.title_daftar_proyek
 }
 
+object DestinasiFormProyek : DestinasiNavigasi {
+    const val ARG_PROJECT_ID = "projectId"
+    override val route: String = "proyek_form?$ARG_PROJECT_ID={$ARG_PROJECT_ID}"
+    override val titleRes: Int = R.string.title_tambah_proyek
+
+    fun createRoute(projectId: Int = -1): String = "proyek_form?$ARG_PROJECT_ID=$projectId"
+}
+
+object DestinasiDetailProyek : DestinasiNavigasi {
+    const val ARG_PROJECT_ID = "projectId"
+    override val route: String = "proyek_detail/{$ARG_PROJECT_ID}"
+    override val titleRes: Int = R.string.title_detail_proyek
+
+    fun createRoute(projectId: Int): String = "proyek_detail/$projectId"
+}
+
+object DestinasiFormTask : DestinasiNavigasi {
+    const val ARG_PROJECT_ID = "projectId"
+    const val ARG_TASK_ID = "taskId"
+    override val route: String = "task_form/{$ARG_PROJECT_ID}?$ARG_TASK_ID={$ARG_TASK_ID}"
+    override val titleRes: Int = R.string.title_tambah_task
+
+    fun createRoute(projectId: Int, taskId: Int = -1): String =
+        "task_form/$projectId?$ARG_TASK_ID=$taskId"
+}
+
+object DestinasiDetailTask : DestinasiNavigasi {
+    const val ARG_PROJECT_ID = "projectId"
+    const val ARG_TASK_ID = "taskId"
+    override val route: String = "task_detail/{$ARG_PROJECT_ID}/{$ARG_TASK_ID}"
+    override val titleRes: Int = R.string.title_detail_task
+
+    fun createRoute(projectId: Int, taskId: Int): String = "task_detail/$projectId/$taskId"
+}
+
 object DestinasiTugasCrew : DestinasiNavigasi {
     override val route: String = "tugas_crew"
     override val titleRes: Int = R.string.title_tugas_saya
