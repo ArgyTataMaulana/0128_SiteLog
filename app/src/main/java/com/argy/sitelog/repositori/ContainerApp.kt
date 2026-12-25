@@ -23,6 +23,7 @@ interface ContainerApp {
     val repositoryTask: RepositoryTask
     val repositoryCrew: RepositoryCrew
     val repositoryDokumentasi: RepositoryDokumentasi
+    val repositoryVerifikasi: RepositoryVerifikasi
 }
 
 class DefaultContainerApp(context: Context) : ContainerApp {
@@ -86,6 +87,10 @@ class DefaultContainerApp(context: Context) : ContainerApp {
 
     override val repositoryDokumentasi: RepositoryDokumentasi by lazy {
         NetworkRepositoryDokumentasi(serviceApiSiteLog)
+    }
+
+    override val repositoryVerifikasi: RepositoryVerifikasi by lazy {
+        NetworkRepositoryVerifikasi(serviceApiSiteLog)
     }
 
     companion object {

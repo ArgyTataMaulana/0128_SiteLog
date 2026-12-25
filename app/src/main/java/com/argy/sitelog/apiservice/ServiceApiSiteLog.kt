@@ -9,11 +9,14 @@ import com.argy.sitelog.modeldata.LoginData
 import com.argy.sitelog.modeldata.LoginRequest
 import com.argy.sitelog.modeldata.ProjectDetail
 import com.argy.sitelog.modeldata.ProjectItem
+import com.argy.sitelog.modeldata.ProjectReportData
 import com.argy.sitelog.modeldata.ProjectRequest
 import com.argy.sitelog.modeldata.RefreshData
 import com.argy.sitelog.modeldata.RefreshRequest
 import com.argy.sitelog.modeldata.RegisterData
 import com.argy.sitelog.modeldata.RegisterRequest
+import com.argy.sitelog.modeldata.ReviewActionResult
+import com.argy.sitelog.modeldata.ReviewDecisionRequest
 import com.argy.sitelog.modeldata.TaskAssigneeData
 import com.argy.sitelog.modeldata.TaskCreateRequest
 import com.argy.sitelog.modeldata.TaskDeleteData
@@ -167,4 +170,27 @@ interface ServiceApiSiteLog {
     suspend fun deleteDocumentation(
         @Path("id") docId: Int
     ): Response<ApiResponse<Unit>>
+
+    // Modul 6: Verifikasi Mutu & Rekap Laporan (APR - CRUDS 5)
+    @GET("documentations")
+    suspend fun getVerificationDocumentations(
+        @Query("status") status: String? = null,
+        @Query("search") search: String? = null
+    ): Response<ApiResponse<List<DocumentationItem>>>
+
+    @PUT("documentations/{id}/review")
+    suspend fun reviewDocumentation(
+        @Path("id") docId: Int,
+        @Body request: ReviewDecisionRequest
+    ): Response<ApiResponse<ReviewActionResult>>
+
+    @DELETE("documentations/{id}/review")
+    suspend fun deleteDocumentationReview(
+        @Path("id") docId: Int
+    ): Response<ApiResponse<ReviewActionResult>>
+
+    @GET("projects/{id}/report")
+    suspend fun getProjectReport(
+        @Path("id") projectId: Int
+    ): Response<ApiResponse<ProjectReportData>>
 }
