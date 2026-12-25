@@ -21,7 +21,7 @@ Aplikasi mobile Android native **SiteLog** untuk manajemen progres dan dokumenta
 | Setup Awal | Inisialisasi repo Android, Gradle (`minSdk 26`), dependensi SRS, izin manifest, `FileProvider`, dan pemisahan repo API | Selesai |
 | Gate 5 | Fondasi MVVM, DataStore, Auto-Refresh 401, dan halaman Login/Register (`UI-A1`, `UI-A2`) | Selesai |
 | Gate 6 | Fitur Proyek (`UI-P1`, `UI-P2`, `UI-P3`) dan Item Pekerjaan/WBS (`UI-T1`, `UI-T2`) | Selesai |
-| Gate 7 | Fitur Daftar Crew, Spesialisasi, dan Penugasan PIC (`UI-C1`) | Belum |
+| Gate 7 | Fitur Daftar Crew, Spesialisasi, dan Penugasan PIC (`UI-C1`) | Selesai |
 | Gate 8 | Dokumentasi Foto Kamera/Galeri, Watermark Canvas, GPS, Kompresi, dan Storage Lokal (`UI-D1`, `UI-D2`, `UI-D3`) | Belum |
 | Gate 9 | Verifikasi Mutu (`UI-V1`), Rekap Laporan & Ekspor CSV Lokal (`UI-V2`), serta pengecekan akhir | Belum |
 
@@ -46,9 +46,10 @@ Aplikasi mobile Android native **SiteLog** untuk manajemen progres dan dokumenta
 
 ### Pertemuan 14 (24 Desember 2026)
 - **Modul Proyek & Item Pekerjaan / WBS (Gate 6)** (`7dd07a7`, `2632d78`, `e329836`, `3e730ea`, `6eda02f`, `fb26e01`, `08eff1e`, `9838983`): Implementasi CRUDS 1 (Proyek: `UI-P1` daftar & pencarian, `UI-P2` form tambah/ubah dengan `DatePickerDialog` dan validasi tanggal target selesai, `UI-P3` detail proyek & hapus cascade) serta CRUDS 2 (WBS/Task: daftar task dengan pencarian & filter kategori, `UI-T1` form tambah/ubah dengan aturan `BR-3`, `UI-T2` detail task & pembaruan status `Pending`/`In Progress` oleh Crew PIC, serta tab Tugas Crew) dengan gaya antarmuka soft modern.
+- **Modul Tim Lapangan & Penugasan PIC (Gate 7)** (`fc771fa`, `6fb616a`, `388f16e`, `5ccb0f1`): Implementasi CRUDS 3 (`UI-C1`) khusus Supervisor meliputi daftar Crew beserta jumlah task aktif, pencarian Crew berdasarkan nama, modal kelola Crew untuk ubah spesialisasi (`PUT /api/crew/{id}`), penetapan/penggantian PIC pada task (`PUT /api/tasks/{id}/assignee`), serta pencopotan PIC dengan dialog konfirmasi eksplisit tanpa menghapus akun Crew (`DELETE /api/tasks/{id}/assignee`).
 
 ### Pertemuan 15 - 16 (Target Berikutnya)
-- Implementasi Gate 7 s.d. Gate 9 pada aplikasi Android Jetpack Compose (daftar Crew, ubah spesialisasi & penugasan PIC `UI-C1`; dokumentasi foto kamera/galeri + watermark Canvas + GPS + kompresi <= 1 MB + cache lokal `UI-D1` s.d. `UI-D3`; verifikasi mutu Approve/Reject `UI-V1`; serta rekap laporan & ekspor CSV lokal via SAF `UI-V2`).
+- Implementasi Gate 8 (`UI-D1` s.d. `UI-D3`: dokumentasi foto kamera/galeri, watermark Canvas, GPS + fallback, kompresi <= 1 MB, cache lokal + retry, dan wiring tombol radial Crew) serta Gate 9 (`UI-V1` verifikasi mutu Approve/Reject dan `UI-V2` rekap laporan & ekspor CSV lokal via SAF).
 
 ## Cara Menjalankan Aplikasi
 
