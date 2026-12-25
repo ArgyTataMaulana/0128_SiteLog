@@ -62,6 +62,7 @@ import com.argy.sitelog.uicontroller.route.DestinasiFormProyek
 import com.argy.sitelog.uicontroller.route.DestinasiFormTask
 import com.argy.sitelog.uicontroller.route.DestinasiGaleriTask
 import com.argy.sitelog.uicontroller.route.DestinasiLaporan
+import com.argy.sitelog.uicontroller.route.DestinasiLaporanProyek
 import com.argy.sitelog.uicontroller.route.DestinasiLogin
 import com.argy.sitelog.uicontroller.route.DestinasiProfil
 import com.argy.sitelog.uicontroller.route.DestinasiProyek
@@ -78,11 +79,13 @@ import com.argy.sitelog.view.HalamanDetailTask
 import com.argy.sitelog.view.HalamanFormProyek
 import com.argy.sitelog.view.HalamanFormTask
 import com.argy.sitelog.view.HalamanGaleriDokumentasi
+import com.argy.sitelog.view.HalamanLaporan
 import com.argy.sitelog.view.HalamanLogin
 import com.argy.sitelog.view.HalamanRegister
 import com.argy.sitelog.view.HalamanTimCrew
 import com.argy.sitelog.view.HalamanTugasCrew
 import com.argy.sitelog.view.HalamanUnggahDokumentasi
+import com.argy.sitelog.view.HalamanVerifikasi
 import com.argy.sitelog.view.OpsiUnggahCepat
 import com.argy.sitelog.view.RadialUploadMenuOverlay
 import com.argy.sitelog.view.SiteLogBottomBar
@@ -179,6 +182,14 @@ private fun tandaiRefreshParent(navController: NavHostController) {
         navController.getBackStackEntry(DestinasiDokumentasiCrew.route)
             .savedStateHandle[KEY_SHOULD_REFRESH] = true
     }
+    runCatching {
+        navController.getBackStackEntry(DestinasiVerifikasi.route)
+            .savedStateHandle[KEY_SHOULD_REFRESH] = true
+    }
+    runCatching {
+        navController.getBackStackEntry(DestinasiLaporan.route)
+            .savedStateHandle[KEY_SHOULD_REFRESH] = true
+    }
 }
 
 @Composable
@@ -200,7 +211,8 @@ private fun BerandaUtamaShell(
         currentRoute.startsWith("task_detail") ||
         currentRoute.startsWith("doc_galeri") ||
         currentRoute.startsWith("doc_unggah") ||
-        currentRoute.startsWith("doc_detail")
+        currentRoute.startsWith("doc_detail") ||
+        currentRoute.startsWith("laporan_proyek")
 
     val isOnSupervisorProfile = isSupervisor && currentRoute == DestinasiProfil.route
 
@@ -217,6 +229,7 @@ private fun BerandaUtamaShell(
         currentRoute.startsWith("doc_galeri") -> stringResource(R.string.sub_dokumentasi)
         currentRoute.startsWith("doc_unggah") -> stringResource(R.string.sub_unggah_dokumentasi)
         currentRoute.startsWith("doc_detail") -> stringResource(R.string.sub_detail_dokumentasi)
+        currentRoute.startsWith("laporan_proyek") -> stringResource(R.string.sub_laporan)
         currentRoute == DestinasiTimCrew.route -> stringResource(R.string.sub_tim_crew)
         currentRoute == DestinasiVerifikasi.route -> stringResource(R.string.sub_verifikasi)
         currentRoute == DestinasiLaporan.route -> stringResource(R.string.sub_laporan)
@@ -364,6 +377,9 @@ private fun BerandaUtamaShell(
                             mainNavController.navigate(
                                 DestinasiDetailTask.createRoute(projectId = projId, taskId = taskId)
                             )
+                        },
+                        onOpenReport = { id ->
+                            mainNavController.navigate(DestinasiLaporanProyek.createRoute(id))
                         },
                         onShowMessage = showMessage
                     )
@@ -616,18 +632,69 @@ private fun BerandaUtamaShell(
                         onUploadNew = null
                     )
                 }
-                composable(DestinasiVerifikasi.route) {
-                    PlaceholderModulTab(
-                        judul = stringResource(DestinasiVerifikasi.titleRes),
-                        subjudul = stringResource(R.string.sub_verifikasi),
-                        deskripsi = stringResource(R.string.desc_gate9_verif)
+                composable(DestinasiVerifikasi.route) { entry ->
+                    val shouldRefresh by entry.savedStateHandle
+                        .getStateFlow(KEY_SHOULD_REFRESH, false)
+                        .collectAsState()
+                    HalamanVerifikasi(
+                        refreshSignal = shouldRefresh,
+                        onConsumeRefresh = {
+                            entry.savedStateHandle[KEY_SHOULD_REFRESH] = false
+                        },
+                        onOpenDetail = { projId, tId, docId ->
+                            mainNavController.navigate(
+                                DestinasiDetailDokumentasi.createRoute(
+                                    projectId = projId,
+                                    taskId = tId,
+                                    docId = docId
+                                )
+                            )
+                        },
+                        onReviewChanged = {
+                            runCatching {
+                                mainNavController.getBackStackEntry(DestinasiProyek.route)
+                                    .savedStateHandle[KEY_SHOULD_REFRESH] = true
+                            }
+                            runCatching {
+                                mainNavController.getBackStackEntry(DestinasiLaporan.route)
+                                    .savedStateHandle[KEY_SHOULD_REFRESH] = true
+                            }
+                        },
+                        onShowMessage = showMessage
                     )
                 }
-                composable(DestinasiLaporan.route) {
-                    PlaceholderModulTab(
-                        judul = stringResource(DestinasiLaporan.titleRes),
-                        subjudul = stringResource(R.string.sub_laporan),
-                        deskripsi = stringResource(R.string.desc_gate9_laporan)
+                composable(DestinasiLaporan.route) { entry ->
+                    val shouldRefresh by entry.savedStateHandle
+                        .getStateFlow(KEY_SHOULD_REFRESH, false)
+                        .collectAsState()
+                    HalamanLaporan(
+                        initialProjectId = -1,
+                        refreshSignal = shouldRefresh,
+                        onConsumeRefresh = {
+                            entry.savedStateHandle[KEY_SHOULD_REFRESH] = false
+                        },
+                        onShowMessage = showMessage
+                    )
+                }
+                composable(
+                    route = DestinasiLaporanProyek.route,
+                    arguments = listOf(
+                        navArgument(DestinasiLaporanProyek.ARG_PROJECT_ID) {
+                            type = NavType.IntType
+                        }
+                    )
+                ) { entry ->
+                    val projectId = entry.arguments?.getInt(DestinasiLaporanProyek.ARG_PROJECT_ID) ?: -1
+                    val shouldRefresh by entry.savedStateHandle
+                        .getStateFlow(KEY_SHOULD_REFRESH, false)
+                        .collectAsState()
+                    HalamanLaporan(
+                        initialProjectId = projectId,
+                        refreshSignal = shouldRefresh,
+                        onConsumeRefresh = {
+                            entry.savedStateHandle[KEY_SHOULD_REFRESH] = false
+                        },
+                        onShowMessage = showMessage
                     )
                 }
                 composable(DestinasiProfil.route) {
@@ -649,48 +716,6 @@ private fun BerandaUtamaShell(
                     handleQuickUpload(opsi)
                 }
             )
-        }
-    }
-}
-
-@Composable
-private fun PlaceholderModulTab(
-    judul: String,
-    subjudul: String,
-    deskripsi: String
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(dimensionResource(R.dimen.padding_large)),
-        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))
-    ) {
-        Text(
-            text = judul,
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold,
-            color = colorResource(R.color.sitelog_text_primary)
-        )
-        Text(
-            text = subjudul,
-            fontSize = 13.sp,
-            color = colorResource(R.color.sitelog_text_secondary)
-        )
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(dimensionResource(R.dimen.radius_large)),
-            colors = CardDefaults.cardColors(containerColor = colorResource(R.color.sitelog_surface)),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-            border = BorderStroke(1.dp, colorResource(R.color.sitelog_border))
-        ) {
-            Column(modifier = Modifier.padding(dimensionResource(R.dimen.padding_large))) {
-                Text(
-                    text = deskripsi,
-                    fontSize = 14.sp,
-                    color = colorResource(R.color.sitelog_text_primary),
-                    lineHeight = 21.sp
-                )
-            }
         }
     }
 }

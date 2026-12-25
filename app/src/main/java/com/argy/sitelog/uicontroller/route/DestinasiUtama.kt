@@ -99,6 +99,14 @@ object DestinasiLaporan : DestinasiNavigasi {
     override val titleRes: Int = R.string.title_laporan
 }
 
+object DestinasiLaporanProyek : DestinasiNavigasi {
+    const val ARG_PROJECT_ID = "projectId"
+    override val route: String = "laporan_proyek/{$ARG_PROJECT_ID}"
+    override val titleRes: Int = R.string.title_laporan
+
+    fun createRoute(projectId: Int): String = "laporan_proyek/$projectId"
+}
+
 object DestinasiProfil : DestinasiNavigasi {
     override val route: String = "profil"
     override val titleRes: Int = R.string.title_profil

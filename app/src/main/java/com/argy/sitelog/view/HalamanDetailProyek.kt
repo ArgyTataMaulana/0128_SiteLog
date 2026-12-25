@@ -79,6 +79,7 @@ fun HalamanDetailProyek(
     onProjectDeleted: (String) -> Unit,
     onAddTask: (Int) -> Unit,
     onOpenTask: (Int, Int) -> Unit,
+    onOpenReport: (Int) -> Unit,
     onShowMessage: (String) -> Unit,
     viewModel: DetailProyekViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -114,7 +115,6 @@ fun HalamanDetailProyek(
     val dangerText = colorResource(R.color.status_rejected_text)
     val dangerBg = colorResource(R.color.status_rejected_bg)
     val white = colorResource(R.color.white)
-    val msgRekapCsv = stringResource(R.string.msg_rekap_csv_gate9)
 
     if (showDeleteProjectDialog) {
         DialogKonfirmasiHapus(
@@ -160,7 +160,7 @@ fun HalamanDetailProyek(
                         isDeletingProject = uiState.isDeletingProject,
                         radiusLarge = radiusLarge,
                         radiusPill = radiusPill,
-                        onRekapCsv = { onShowMessage(msgRekapCsv) },
+                        onRekapCsv = { onOpenReport(project.id) },
                         onEdit = { onEditProject(project.id) },
                         onDelete = { showDeleteProjectDialog = true }
                     )
