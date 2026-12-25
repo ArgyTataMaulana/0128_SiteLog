@@ -229,4 +229,55 @@
     <string name="hint_pilih_task_pic">Pilih task yang ingin ditugaskan</string>
     <string name="kosong_task_tersedia_pic">Semua task sudah dipegang Crew ini atau belum ada task.</string>
     <string name="tombol_tetapkan_pic">Tetapkan sebagai PIC</string>
+
+    <!-- Modul 5: Dokumentasi Foto (UI-D1, UI-D2, UI-D3) -->
+    <string name="hint_cari_dokumentasi">Cari caption dokumentasi...</string>
+    <string name="filter_insidental">Insidental</string>
+    <string name="badge_insidental">Insidental</string>
+    <string name="tombol_ambil_foto_baru">Ambil Foto Baru</string>
+    <string name="kosong_doc_judul">Belum ada dokumentasi foto</string>
+    <string name="kosong_doc_desc_crew">Unggah bukti foto lapangan ber-watermark untuk item pekerjaan ini.</string>
+    <string name="kosong_doc_desc_sup">Belum ada foto bukti lapangan yang diunggah oleh Crew pada task ini.</string>
+    <string name="kosong_cari_doc_judul">Dokumentasi tidak ditemukan</string>
+    <string name="kosong_cari_doc_desc">Coba kata kunci caption lain atau ubah filter status.</string>
+
+    <string name="title_unggah_dokumentasi">Unggah Bukti Lapangan</string>
+    <string name="sub_unggah_dokumentasi">Foto kamera/galeri dengan watermark permanen</string>
+    <string name="label_pilih_task_unggah">ITEM PEKERJAAN (TASK) *</string>
+    <string name="hint_pilih_task_unggah">Pilih task tujuan dokumentasi</string>
+    <string name="kosong_task_unggah_judul">Belum ada task untuk diunggah</string>
+    <string name="kosong_task_unggah_desc">Anda belum memiliki penugasan task aktif dari Supervisor. Hubungi Supervisor untuk penugasan PIC.</string>
+    <string name="tombol_kamera_belakang">Kamera Belakang</string>
+    <string name="tombol_pilih_galeri">Pilih dari Galeri</string>
+    <string name="label_pratinjau_kosong">Ambil foto dari kamera belakang atau pilih dari galeri untuk menyematkan watermark otomatis.</string>
+    <string name="msg_memproses_watermark">Menyematkan watermark dan mengompres foto...</string>
+    <string name="info_watermark_sukses_format">Watermark permanen disematkan · Terkompresi %1$s (maks. 1 MB) · Tersimpan di cache lokal</string>
+    <string name="info_gps_format">Lokasi GPS: %1$s</string>
+    <string name="info_gps_fallback">Lokasi: tidak tersedia (fallback aktif sesuai SRS)</string>
+    <string name="label_toggle_insidental">Tandai sebagai laporan insidental</string>
+    <string name="desc_toggle_insidental">Aktifkan untuk temuan darurat atau kendala tak terduga di lapangan.</string>
+    <string name="label_caption_doc">CAPTION / KETERANGAN LAPANGAN *</string>
+    <string name="hint_caption_doc">Perbaikan pengunci scaffolding zona timur.</string>
+    <string name="tombol_unggah_dokumentasi">Unggah Dokumentasi</string>
+    <string name="msg_mengunggah_foto">Mengunggah foto ke server...</string>
+    <string name="info_cache_aman_gagal">Unggahan gagal, tetapi file foto ber-watermark tetap tersimpan aman di cache lokal perangkat.</string>
+    <string name="tombol_coba_lagi_unggah">Coba Lagi Unggah</string>
+    <string name="msg_izin_kamera_ditolak">Izin kamera diperlukan untuk mengambil foto langsung. Anda tetap bisa memilih dari Galeri.</string>
+
+    <string name="title_detail_dokumentasi">Detail Dokumentasi</string>
+    <string name="sub_detail_dokumentasi">Pratinjau foto, metadata, dan status verifikasi</string>
+    <string name="label_pengunggah_format">Pengunggah: %1$s</string>
+    <string name="label_waktu_ambil_format">Waktu ambil: %1$s</string>
+    <string name="label_lokasi_format">Lokasi: %1$s</string>
+    <string name="label_lokasi_tidak_tersedia">tidak tersedia</string>
+    <string name="label_catatan_supervisor">Catatan Supervisor</string>
+    <string name="label_ditinjau_oleh_format">Ditinjau oleh %1$s · %2$s</string>
+    <string name="tombol_edit_caption">Edit Caption</string>
+    <string name="tombol_hapus_foto">Hapus Foto</string>
+    <string name="info_foto_approved_terkunci">Foto berstatus Approved dikunci dan tidak dapat diubah atau dihapus oleh Crew (REQ-APR-09).</string>
+    <string name="judul_dialog_edit_caption">Ubah Caption Dokumentasi</string>
+    <string name="info_edit_rejected_reset">Menyimpan perubahan pada foto Rejected akan mengembalikan statusnya ke Pending untuk ditinjau ulang.</string>
+    <string name="tombol_simpan_caption">Simpan</string>
+    <string name="judul_dialog_hapus_doc">Hapus Dokumentasi Foto?</string>
+    <string name="pesan_dialog_hapus_doc">Foto bukti ini akan dihapus permanen dari server beserta salinan cache lokalnya.</string>
 </resources>
