@@ -2,6 +2,8 @@ package com.argy.sitelog.repositori
 
 import android.app.Application
 import android.content.Context
+import coil.ImageLoader
+import coil.ImageLoaderFactory
 import com.argy.sitelog.apiservice.AuthInterceptor
 import com.argy.sitelog.apiservice.AuthRefreshApi
 import com.argy.sitelog.apiservice.ServiceApiSiteLog
@@ -14,6 +16,7 @@ import java.util.concurrent.TimeUnit
 
 interface ContainerApp {
     val tokenManager: TokenManager
+    val okHttpClient: OkHttpClient
     val serviceApiSiteLog: ServiceApiSiteLog
     val repositoryAuth: RepositoryAuth
     val repositoryProyek: RepositoryProyek
@@ -45,7 +48,7 @@ class DefaultContainerApp(context: Context) : ContainerApp {
         .build()
         .create(AuthRefreshApi::class.java)
 
-    private val okHttpClient: OkHttpClient = OkHttpClient.Builder()
+    override val okHttpClient: OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
         .readTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
         .writeTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
@@ -88,12 +91,19 @@ class DefaultContainerApp(context: Context) : ContainerApp {
     }
 }
 
-class AplikasiSiteLog : Application() {
+class AplikasiSiteLog : Application(), ImageLoaderFactory {
     lateinit var container: ContainerApp
         private set
 
     override fun onCreate() {
         super.onCreate()
         container = DefaultContainerApp(this)
+    }
+
+    override fun newImageLoader(): ImageLoader {
+        return ImageLoader.Builder(this)
+            .okHttpClient { container.okHttpClient }
+            .crossfade(true)
+            .build()
     }
 }

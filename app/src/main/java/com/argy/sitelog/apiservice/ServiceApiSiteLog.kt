@@ -4,6 +4,7 @@ import com.argy.sitelog.modeldata.ApiResponse
 import com.argy.sitelog.modeldata.AssignPicRequest
 import com.argy.sitelog.modeldata.CrewMemberItem
 import com.argy.sitelog.modeldata.CrewSpecializationData
+import com.argy.sitelog.modeldata.DocumentationItem
 import com.argy.sitelog.modeldata.LoginData
 import com.argy.sitelog.modeldata.LoginRequest
 import com.argy.sitelog.modeldata.ProjectDetail
@@ -19,14 +20,19 @@ import com.argy.sitelog.modeldata.TaskDeleteData
 import com.argy.sitelog.modeldata.TaskItem
 import com.argy.sitelog.modeldata.TaskStatusUpdateRequest
 import com.argy.sitelog.modeldata.TaskUpdateRequest
+import com.argy.sitelog.modeldata.UpdateDocumentationRequest
 import com.argy.sitelog.modeldata.UpdateSpecializationRequest
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
 import retrofit2.Call
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.PUT
+import retrofit2.http.Part
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -129,4 +135,36 @@ interface ServiceApiSiteLog {
     suspend fun unassignTaskPic(
         @Path("id") taskId: Int
     ): Response<ApiResponse<TaskAssigneeData>>
+
+    // Modul 5: Dokumentasi Foto dan Bukti Kerja Lapangan (DOC - CRUDS 4)
+    @GET("tasks/{id}/documentations")
+    suspend fun getTaskDocumentations(
+        @Path("id") taskId: Int,
+        @Query("search") search: String? = null,
+        @Query("status") status: String? = null,
+        @Query("incident") incident: String? = null
+    ): Response<ApiResponse<List<DocumentationItem>>>
+
+    @Multipart
+    @POST("tasks/{id}/documentations")
+    suspend fun uploadDocumentation(
+        @Path("id") taskId: Int,
+        @Part photo: MultipartBody.Part,
+        @Part("caption") caption: RequestBody,
+        @Part("captured_at") capturedAt: RequestBody,
+        @Part("is_incident") isIncident: RequestBody,
+        @Part("latitude") latitude: RequestBody? = null,
+        @Part("longitude") longitude: RequestBody? = null
+    ): Response<ApiResponse<DocumentationItem>>
+
+    @PUT("documentations/{id}")
+    suspend fun updateDocumentation(
+        @Path("id") docId: Int,
+        @Body request: UpdateDocumentationRequest
+    ): Response<ApiResponse<DocumentationItem>>
+
+    @DELETE("documentations/{id}")
+    suspend fun deleteDocumentation(
+        @Path("id") docId: Int
+    ): Response<ApiResponse<Unit>>
 }
