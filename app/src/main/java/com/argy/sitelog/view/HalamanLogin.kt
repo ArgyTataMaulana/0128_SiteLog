@@ -403,7 +403,7 @@ private fun LoginScreenContent(
 private fun HalamanLoginPreview() {
     SiteLogTheme {
         LoginScreenContent(
-            uiState = LoginUiState(email = "supervisor@sitelog.id"),
+            uiState = LoginUiState(email = "nama@perusahaan.id"),
             snackbarHostState = remember { SnackbarHostState() },
             onEmailChange = {},
             onPasswordChange = {},
