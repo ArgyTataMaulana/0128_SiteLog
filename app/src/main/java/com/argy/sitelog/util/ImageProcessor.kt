@@ -76,9 +76,11 @@ object ImageProcessor {
             val boundsOptions = BitmapFactory.Options().apply {
                 inJustDecodeBounds = true
             }
-            context.contentResolver.openInputStream(sourceUri)?.use { stream ->
+            val boundsStream = context.contentResolver.openInputStream(sourceUri)
+                ?: return@withContext PhotoProcessOutcome.Error("Gagal membuka berkas foto terpilih.")
+            boundsStream.use { stream ->
                 BitmapFactory.decodeStream(stream, null, boundsOptions)
-            } ?: return@withContext PhotoProcessOutcome.Error("Gagal membuka berkas foto terpilih.")
+            }
 
             if (boundsOptions.outWidth <= 0 || boundsOptions.outHeight <= 0) {
                 return@withContext PhotoProcessOutcome.Error("Berkas foto rusak atau tidak valid.")
