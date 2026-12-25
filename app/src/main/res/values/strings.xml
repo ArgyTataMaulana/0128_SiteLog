@@ -280,4 +280,54 @@
     <string name="tombol_simpan_caption">Simpan</string>
     <string name="judul_dialog_hapus_doc">Hapus Dokumentasi Foto?</string>
     <string name="pesan_dialog_hapus_doc">Foto bukti ini akan dihapus permanen dari server beserta salinan cache lokalnya.</string>
+
+    <!-- Modul 6: Verifikasi Mutu & Rekap Laporan (UI-V1, UI-V2) -->
+    <string name="sub_verifikasi_antrean">Antrean foto · pilih keputusan mutu</string>
+    <string name="hint_cari_verifikasi">Cari catatan atau caption...</string>
+    <string name="chip_pending_count">Pending (%1$d)</string>
+    <string name="chip_approved_count">Approved (%1$d)</string>
+    <string name="chip_rejected_count">Rejected (%1$d)</string>
+    <string name="chip_semua_count">Semua (%1$d)</string>
+    <string name="label_keputusan_supervisor">KEPUTUSAN EVALUASI SUPERVISOR</string>
+    <string name="tombol_approve">Approve</string>
+    <string name="tombol_reject">Reject</string>
+    <string name="label_catatan_opsional">Catatan evaluasi (opsional untuk Approve)</string>
+    <string name="label_catatan_wajib">Catatan evaluasi (wajib untuk Reject) *</string>
+    <string name="hint_catatan_approve">Pekerjaan rapi sesuai standar mutu.</string>
+    <string name="hint_catatan_reject">Jelaskan alasan penolakan atau arahan perbaikan...</string>
+    <string name="tombol_kirim_keputusan">Kirim Keputusan</string>
+    <string name="tombol_simpan_perubahan_review">Simpan Perubahan</string>
+    <string name="tombol_reset_review">Hapus Catatan (Reset ke Pending)</string>
+    <string name="tombol_lihat_detail_foto">Detail</string>
+    <string name="judul_dialog_reset_review">Hapus Catatan Evaluasi?</string>
+    <string name="pesan_dialog_reset_review">Catatan evaluasi akan dikosongkan, status foto dikembalikan ke Pending, serta status task dan progress proyek dihitung ulang sesuai BR-3 dan BR-4.</string>
+    <string name="konfirmasi_reset_review">Reset ke Pending</string>
+    <string name="info_br3_br4_verifikasi">Task otomatis Completed jika memiliki minimal 1 dokumentasi Approved. Perubahan keputusan otomatis menghitung ulang progress proyek (BR-3, BR-4).</string>
+    <string name="kosong_verif_pending_judul">Belum ada foto pada status ini</string>
+    <string name="kosong_verif_pending_desc">Bukti lapangan yang diunggah Crew akan tampil di sini untuk diverifikasi Supervisor.</string>
+    <string name="kosong_verif_filter_judul">Dokumentasi tidak ditemukan</string>
+    <string name="kosong_verif_filter_desc">Coba ubah kata kunci pencarian caption/catatan atau pilih tab status lainnya.</string>
+    <string name="label_caption_prefix_format">Caption: %1$s</string>
+    <string name="label_catatan_terakhir_format">Catatan sebelumnya: %1$s</string>
+
+    <string name="sub_laporan_ekspor">Ringkasan untuk ekspor lokal</string>
+    <string name="label_pilih_proyek_laporan">PROYEK TERPILIH</string>
+    <string name="judul_sheet_pilih_proyek">Pilih Proyek</string>
+    <string name="label_progress_fisik_proyek_format">Progress fisik proyek · %1$d task</string>
+    <string name="label_stat_total_task">Total task</string>
+    <string name="label_stat_completed">Completed</string>
+    <string name="label_stat_in_progress">In Progress</string>
+    <string name="label_stat_pending">Pending</string>
+    <string name="info_format_csv_saf">Format CSV · simpan ke penyimpanan lokal melalui pemilih dokumen sistem.</string>
+    <string name="info_csv_terakhir_format">Terakhir disimpan: %1$s</string>
+    <string name="tombol_simpan_csv">Simpan Rekap CSV ke Perangkat</string>
+    <string name="msg_mengekspor_csv">Menyimpan berkas CSV...</string>
+    <string name="label_rincian_wbs_laporan">Rincian Item Pekerjaan (WBS)</string>
+    <string name="label_count_pending_format">Pending: %1$d</string>
+    <string name="label_count_approved_format">Approved: %1$d</string>
+    <string name="label_count_rejected_format">Rejected: %1$d</string>
+    <string name="kosong_laporan_proyek_judul">Belum ada proyek untuk direkap</string>
+    <string name="kosong_laporan_proyek_desc">Buat proyek terlebih dahulu pada tab Proyek untuk melihat rekap progres dan mengekspor laporan CSV.</string>
+    <string name="kosong_laporan_task_judul">Belum ada item pekerjaan</string>
+    <string name="kosong_laporan_task_desc">Proyek ini belum memiliki task WBS. Berkas CSV tetap dapat diekspor dengan ringkasan progres 0%.</string>
 </resources>
