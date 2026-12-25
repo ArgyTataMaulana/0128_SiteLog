@@ -69,6 +69,8 @@ fun HalamanDetailTask(
     onEditTask: (Int, Int) -> Unit,
     onTaskDeleted: (String) -> Unit,
     onStatusUpdated: (String) -> Unit,
+    onOpenGallery: (Int, Int) -> Unit,
+    onUploadPhoto: (Int, Int) -> Unit,
     onShowMessage: (String) -> Unit,
     viewModel: DetailTaskViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
@@ -106,9 +108,6 @@ fun HalamanDetailTask(
     val dangerBg = colorResource(R.color.status_rejected_bg)
     val dangerText = colorResource(R.color.status_rejected_text)
     val white = colorResource(R.color.white)
-
-    val msgGaleriGate8 = stringResource(R.string.msg_galeri_doc_gate8)
-    val msgFotoGate8 = stringResource(R.string.msg_ambil_foto_gate8)
 
     if (showDeleteDialog) {
         DialogKonfirmasiHapus(
@@ -363,7 +362,7 @@ fun HalamanDetailTask(
 
                 // Galeri dokumentasi dapat dibuka oleh Supervisor dan Crew
                 OutlinedButton(
-                    onClick = { onShowMessage(msgGaleriGate8) },
+                    onClick = { onOpenGallery(projectId, task.id) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(buttonHeight),
@@ -388,7 +387,7 @@ fun HalamanDetailTask(
                 // Ambil foto bukti khusus Crew PIC (Matriks fitur 3.5)
                 if (isAssignedCrew) {
                     Button(
-                        onClick = { onShowMessage(msgFotoGate8) },
+                        onClick = { onUploadPhoto(projectId, task.id) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(buttonHeight),
