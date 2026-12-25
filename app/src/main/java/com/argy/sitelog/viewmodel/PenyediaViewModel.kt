@@ -98,6 +98,22 @@ object PenyediaViewModel {
         initializer {
             TimCrewViewModel(aplikasiSiteLog().container.repositoryCrew)
         }
+        initializer {
+            GaleriDokumentasiViewModel(
+                aplikasiSiteLog().container.repositoryProyek,
+                aplikasiSiteLog().container.repositoryDokumentasi
+            )
+        }
+        initializer {
+            UnggahDokumentasiViewModel(
+                aplikasiSiteLog().container.repositoryProyek,
+                aplikasiSiteLog().container.repositoryTask,
+                aplikasiSiteLog().container.repositoryDokumentasi
+            )
+        }
+        initializer {
+            DetailDokumentasiViewModel(aplikasiSiteLog().container.repositoryDokumentasi)
+        }
     }
 }
 
