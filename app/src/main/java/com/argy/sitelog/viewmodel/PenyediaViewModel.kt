@@ -114,6 +114,15 @@ object PenyediaViewModel {
         initializer {
             DetailDokumentasiViewModel(aplikasiSiteLog().container.repositoryDokumentasi)
         }
+        initializer {
+            VerifikasiViewModel(aplikasiSiteLog().container.repositoryVerifikasi)
+        }
+        initializer {
+            LaporanViewModel(
+                aplikasiSiteLog().container.repositoryProyek,
+                aplikasiSiteLog().container.repositoryVerifikasi
+            )
+        }
     }
 }
 
