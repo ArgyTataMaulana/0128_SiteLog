@@ -184,9 +184,9 @@
     <string name="hint_pilih_tanggal">Pilih tanggal (opsional)</string>
     <string name="label_pic_crew">PIC CREW LAPANGAN</string>
     <string name="label_status_task">STATUS TASK</string>
-    <string name="info_br3_task_baru">Task baru otomatis berstatus Pending. Status Completed ditetapkan sistem bila task memiliki dokumentasi Approved (BR-3).</string>
-    <string name="info_br3_task_edit">Completed tidak dapat dipilih manual. Sistem menetapkan status Completed bila task memiliki dokumentasi Approved (BR-3).</string>
-    <string name="info_br3_task_locked">Status task sudah Completed (terkunci sesuai BR-3). Status hanya bisa dikembalikan lewat pencabutan verifikasi dokumentasi.</string>
+    <string name="info_br3_task_baru">Task baru otomatis berstatus Pending. Status Completed ditetapkan sistem bila task memiliki dokumentasi Approved.</string>
+    <string name="info_br3_task_edit">Completed tidak dapat dipilih manual. Sistem menetapkan status Completed bila task memiliki dokumentasi Approved.</string>
+    <string name="info_br3_task_locked">Status task sudah Completed dan terkunci. Status hanya bisa dikembalikan lewat pencabutan verifikasi dokumentasi.</string>
     <string name="tombol_simpan_task">Simpan Task</string>
 
     <string name="title_detail_task">Detail Task</string>
@@ -195,7 +195,7 @@
     <string name="label_instruksi_task">Instruksi Pekerjaan</string>
     <string name="label_tidak_ada_deskripsi">Tidak ada catatan instruksi tambahan.</string>
     <string name="label_perbarui_status_task">PERBARUI STATUS TASK</string>
-    <string name="info_status_crew">Crew hanya boleh memilih Pending atau In Progress. Status Completed ditentukan otomatis oleh sistem setelah dokumentasi disetujui (BR-3).</string>
+    <string name="info_status_crew">Crew hanya boleh memilih Pending atau In Progress. Status Completed ditentukan otomatis oleh sistem setelah dokumentasi disetujui.</string>
     <string name="tombol_simpan_status">Simpan Status</string>
     <string name="tombol_buka_galeri_doc">Buka Galeri Dokumentasi</string>
     <string name="tombol_ambil_foto_bukti">Ambil Foto Bukti</string>
@@ -253,7 +253,7 @@
     <string name="msg_memproses_watermark">Menyematkan watermark dan mengompres foto...</string>
     <string name="info_watermark_sukses_format">Watermark permanen disematkan · Terkompresi %1$s (maks. 1 MB) · Tersimpan di cache lokal</string>
     <string name="info_gps_format">Lokasi GPS: %1$s</string>
-    <string name="info_gps_fallback">Lokasi: tidak tersedia (fallback aktif sesuai SRS)</string>
+    <string name="info_gps_fallback">Lokasi GPS tidak tersedia</string>
     <string name="label_toggle_insidental">Tandai sebagai laporan insidental</string>
     <string name="desc_toggle_insidental">Aktifkan untuk temuan darurat atau kendala tak terduga di lapangan.</string>
     <string name="label_caption_doc">CAPTION / KETERANGAN LAPANGAN *</string>
@@ -274,7 +274,7 @@
     <string name="label_ditinjau_oleh_format">Ditinjau oleh %1$s · %2$s</string>
     <string name="tombol_edit_caption">Edit Caption</string>
     <string name="tombol_hapus_foto">Hapus Foto</string>
-    <string name="info_foto_approved_terkunci">Foto berstatus Approved dikunci dan tidak dapat diubah atau dihapus oleh Crew (REQ-APR-09).</string>
+    <string name="info_foto_approved_terkunci">Foto berstatus Approved dikunci dan tidak dapat diubah atau dihapus oleh Crew.</string>
     <string name="judul_dialog_edit_caption">Ubah Caption Dokumentasi</string>
     <string name="info_edit_rejected_reset">Menyimpan perubahan pada foto Rejected akan mengembalikan statusnya ke Pending untuk ditinjau ulang.</string>
     <string name="tombol_simpan_caption">Simpan</string>
@@ -300,9 +300,9 @@
     <string name="tombol_reset_review">Hapus Catatan (Reset ke Pending)</string>
     <string name="tombol_lihat_detail_foto">Detail</string>
     <string name="judul_dialog_reset_review">Hapus Catatan Evaluasi?</string>
-    <string name="pesan_dialog_reset_review">Catatan evaluasi akan dikosongkan, status foto dikembalikan ke Pending, serta status task dan progress proyek dihitung ulang sesuai BR-3 dan BR-4.</string>
+    <string name="pesan_dialog_reset_review">Catatan evaluasi akan dikosongkan, status foto dikembalikan ke Pending, serta status task dan progress proyek dihitung ulang secara otomatis.</string>
     <string name="konfirmasi_reset_review">Reset ke Pending</string>
-    <string name="info_br3_br4_verifikasi">Task otomatis Completed jika memiliki minimal 1 dokumentasi Approved. Perubahan keputusan otomatis menghitung ulang progress proyek (BR-3, BR-4).</string>
+    <string name="info_br3_br4_verifikasi">Task otomatis Completed jika memiliki minimal 1 dokumentasi Approved. Perubahan keputusan otomatis menghitung ulang progress proyek.</string>
     <string name="kosong_verif_pending_judul">Belum ada foto pada status ini</string>
     <string name="kosong_verif_pending_desc">Bukti lapangan yang diunggah Crew akan tampil di sini untuk diverifikasi Supervisor.</string>
     <string name="kosong_verif_filter_judul">Dokumentasi tidak ditemukan</string>
