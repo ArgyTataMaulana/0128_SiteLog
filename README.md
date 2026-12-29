@@ -23,7 +23,7 @@ Aplikasi mobile Android native **SiteLog** untuk manajemen progres dan dokumenta
 | Gate 6 | Fitur Proyek (`UI-P1`, `UI-P2`, `UI-P3`) dan Item Pekerjaan/WBS (`UI-T1`, `UI-T2`) | Selesai |
 | Gate 7 | Fitur Daftar Crew, Spesialisasi, dan Penugasan PIC (`UI-C1`) | Selesai |
 | Gate 8 | Dokumentasi Foto Kamera/Galeri, Watermark Canvas, GPS, Kompresi, dan Storage Lokal (`UI-D1`, `UI-D2`, `UI-D3`) | Selesai |
-| Gate 9 | Verifikasi Mutu (`UI-V1`), Rekap Laporan & Ekspor CSV Lokal (`UI-V2`), serta pengecekan akhir | Belum |
+| Gate 9 | Verifikasi Mutu (`UI-V1`), Rekap Laporan & Ekspor CSV Lokal (`UI-V2`), serta pengecekan akhir | Selesai |
 
 ## Progress Mingguan (Pertemuan 9 - 16)
 
@@ -51,8 +51,20 @@ Aplikasi mobile Android native **SiteLog** untuk manajemen progres dan dokumenta
 ### Pertemuan 15 (25 Desember 2026)
 - **Modul Dokumentasi Foto, Watermark & Penyimpanan Lokal (Gate 8)** (`0d07cf4`, `19ddf6c`, `7f1faf4`, `6367ab5`, `bc76c00`, `0a58bf6`, `724b75a`, `642b2c3`): Implementasi CRUDS 4 (`UI-D1` galeri dokumentasi dengan pencarian caption dan filter status/insidental, `UI-D2` ambil foto kamera belakang atau galeri dengan `LocationHelper` GPS + fallback, `ImageProcessor` watermark permanen Canvas + kompresi JPEG <= 1 MB + cache lokal `LocalFileManager` + tombol coba lagi saat unggah gagal, `UI-D3` detail dokumentasi dengan edit caption, reset `Rejected` ke `Pending`, hapus foto beserta cache lokal, dan penguncian `Approved`), konfigurasi Coil `ImageLoaderFactory` berautentikasi JWT, penyambungan tombol tengah oranye & 3 opsi radial speed-dial Crew ke `UI-D2`, serta pembersihan placeholder email dan teks login/register.
 
-### Pertemuan 16 (Target Berikutnya)
-- Implementasi Gate 9 (`UI-V1` verifikasi mutu Approve/Reject beserta catatan evaluasi & hitung progres otomatis `BR-3`/`BR-4`, `UI-V2` rekap laporan proyek & ekspor CSV lokal via SAF) serta audit akhir kesesuaian SRS dan Pedoman PAM 2026.
+### Pertemuan 16 (29 Desember 2026)
+- **Modul Verifikasi Mutu, Rekap Laporan & Ekspor CSV Lokal (Gate 9)** (`cc9d5e7`, `caec17f`, `cd90554`, `d5b68a0`, `decfb5d`): Implementasi CRUDS 5 meliputi DTO & 4 endpoint Retrofit Modul 6 (`RepositoryVerifikasi`), util `CsvExporter` berformat UTF-8 BOM sesuai `REQ-FS-03` melalui Android SAF (`ActivityResultContracts.CreateDocument`), `VerifikasiViewModel` & `LaporanViewModel`, layar `HalamanVerifikasi` (`UI-V1`: pencarian caption/catatan, filter status dengan counter, keputusan Approve/Reject beserta catatan wajib saat Reject, ubah keputusan, dan hapus catatan/reset ke Pending dengan dialog konfirmasi yang memicu `BR-3`/`BR-4`), layar `HalamanLaporan` (`UI-V2`: pemilih proyek, kartu progres fisik, statistik task, rincian WBS, dan ekspor CSV ke penyimpanan lokal), serta penyambungan tab Verifikasi, tab Laporan, dan tombol Rekap CSV di Detail Proyek.
+- **Audit Akhir Kesesuaian SRS & Pedoman PAM 2026**: Verifikasi build debug sukses tanpa warning kompilasi, 100% Jetpack Compose Material 3, seluruh string/warna/dimensi di `res/`, dan 0 dependensi Room.
+
+## Akun Uji
+
+Akun awal tersedia setelah menjalankan `database/seed.sql` pada repository [0128_API_SiteLog](https://github.com/ArgyTataMaulana/0128_API_SiteLog):
+
+| Peran | Nama | Spesialisasi | Email | Kata Sandi |
+|---|---|---|---|---|
+| Supervisor | Budi Santoso | Struktur Fisik | `supervisor@sitelog.id` | `Supervisor123!` |
+| Crew | Andi Pratama | Struktur Fisik | `andi.crew@sitelog.id` | `Crew123!` |
+| Crew | Rina Kusuma | K3 Safety | `rina.k3@sitelog.id` | `Crew123!` |
+| Crew | Dedi Wijaya | Umum/Logistik | `dedi.logistik@sitelog.id` | `Crew123!` |
 
 ## Cara Menjalankan Aplikasi
 
