@@ -229,6 +229,8 @@
     <string name="hint_pilih_task_pic">Pilih task yang ingin ditugaskan</string>
     <string name="kosong_task_tersedia_pic">Semua task sudah dipegang Crew ini atau belum ada task.</string>
     <string name="tombol_tetapkan_pic">Tetapkan sebagai PIC</string>
+    <string name="label_dropdown_pic_baru">PIC Baru · Belum ditugaskan</string>
+    <string name="label_dropdown_ganti_pic_format">Ganti PIC · Saat ini: %1$s</string>
 
     <!-- Modul 5: Dokumentasi Foto (UI-D1, UI-D2, UI-D3) -->
     <string name="hint_cari_dokumentasi">Cari caption dokumentasi...</string>

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -133,7 +134,9 @@ fun HalamanTimCrew(
         var showTaskDropdown by remember { mutableStateOf(false) }
 
         val assignedTasks = uiState.allTasks.filter { it.task.assigneeId == selectedCrew.id }
-        val assignableTasks = uiState.allTasks.filter { it.task.assigneeId != selectedCrew.id }
+        val assignableTasks = uiState.allTasks
+            .filter { it.task.assigneeId != selectedCrew.id }
+            .sortedBy { it.task.assigneeId != null }
         val selectedTaskOption = assignableTasks.firstOrNull { it.task.id == selectedTaskId }
 
         LaunchedEffect(selectedCrew.id) {
@@ -403,14 +406,23 @@ fun HalamanTimCrew(
                             DropdownMenu(
                                 expanded = showTaskDropdown,
                                 onDismissRequest = { showTaskDropdown = false },
-                                modifier = Modifier.background(surfaceColor)
+                                modifier = Modifier
+                                    .heightIn(max = 360.dp)
+                                    .background(surfaceColor)
                             ) {
                                 assignableTasks.forEach { opt ->
-                                    val currentPic = opt.task.assigneeName?.takeIf { it.isNotBlank() }
-                                        ?: stringResource(R.string.label_pic_belum)
+                                    val isUnassigned = opt.task.assigneeId == null
+                                    val picStatusLabel = if (isUnassigned) {
+                                        stringResource(R.string.label_dropdown_pic_baru)
+                                    } else {
+                                        stringResource(
+                                            R.string.label_dropdown_ganti_pic_format,
+                                            opt.task.assigneeName.orEmpty().ifBlank { "-" }
+                                        )
+                                    }
                                     DropdownMenuItem(
                                         text = {
-                                            Column {
+                                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                                 Text(
                                                     text = opt.task.title,
                                                     color = textPrimary,
@@ -420,9 +432,17 @@ fun HalamanTimCrew(
                                                     overflow = TextOverflow.Ellipsis
                                                 )
                                                 Text(
-                                                    text = "${opt.projectName} · PIC: $currentPic",
+                                                    text = opt.projectName,
                                                     color = textSecondary,
                                                     fontSize = 11.sp,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                                Text(
+                                                    text = picStatusLabel,
+                                                    color = if (isUnassigned) orange else navy,
+                                                    fontSize = 11.sp,
+                                                    fontWeight = if (isUnassigned) FontWeight.SemiBold else FontWeight.Medium,
                                                     maxLines = 1,
                                                     overflow = TextOverflow.Ellipsis
                                                 )
